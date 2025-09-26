@@ -1,0 +1,537 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Desktop Wireframe - Desktop Wireframe3</title>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initWireframeDiagram();">
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		ecommerce	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Desktop Wireframe - Desktop Wireframe3		</span>
+<a onclick="javascript: showVpLink('ecommerce.vpp://diagram/kMQBApmGAqBwAS4U', 'Desktop Wireframe3\necommerce.vpp://diagram/kMQBApmGAqBwAS4U', 'Desktop Wireframe3', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="auto" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;">
+			<tr>
+				<td>
+<a href="javascript:showWireframeStatesDialog()"><span class="TableContent ItemLink">Show State Overview</span></a>				</td>
+				<td width="10px">
+				</td>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0" id="selectShapeMMQBApmGAqBwAS4W">
+						<tr>
+							<td>
+<span class="TableContent">Jump to:</span>								<select class="TableContent" onChange="scrollWin('diagramMMQBApmGAqBwAS4W', this.value);hideLinkPopup();showSpotLight('diagramMMQBApmGAqBwAS4W', this.value)">
+<option value="">Please select an element</option>
+<option value="shape|2.0|2.0|1024.0|768.0|#MMQBApmGAqBwAS4W;OMQBApmGAqBwAS4X|#MMQBApmGAqBwAS4W;OMQBApmGAqBwAS4X|OMQBApmGAqBwAS4X" id="optionOMQBApmGAqBwAS4X">Desktop Frame : Frame</option>
+<option value="shape|85.0|239.0|162.0|138.0|#MMQBApmGAqBwAS4W;fbIBApmGAqBwAS41|#MMQBApmGAqBwAS4W;fbIBApmGAqBwAS41|fbIBApmGAqBwAS41" id="optionfbIBApmGAqBwAS41">Rectangle : Rectangle</option>
+<option value="shape|101.0|256.0|100.0|30.0|#MMQBApmGAqBwAS4W;dpYBApmGAqBwAS47|#MMQBApmGAqBwAS4W;dpYBApmGAqBwAS47|dpYBApmGAqBwAS47" id="optiondpYBApmGAqBwAS47">Producto : Label</option>
+<option value="shape|210.0|341.0|31.0|30.0|#MMQBApmGAqBwAS4W;YfdBApmGAqBwAS7e|#MMQBApmGAqBwAS4W;YfdBApmGAqBwAS7e|YfdBApmGAqBwAS7e" id="optionYfdBApmGAqBwAS7e">+ : Button</option>
+<option value="shape|282.0|239.0|162.0|139.0|#MMQBApmGAqBwAS4W;SwPBApmGAqBwAS8Z|#MMQBApmGAqBwAS4W;SwPBApmGAqBwAS8Z|SwPBApmGAqBwAS8Z" id="optionSwPBApmGAqBwAS8Z">Rectangle : Rectangle</option>
+<option value="shape|299.0|256.0|100.0|30.0|#MMQBApmGAqBwAS4W;ywPBApmGAqBwAS8b|#MMQBApmGAqBwAS4W;ywPBApmGAqBwAS8b|ywPBApmGAqBwAS8b" id="optionywPBApmGAqBwAS8b">Producto : Label</option>
+<option value="shape|408.0|342.0|31.0|30.0|#MMQBApmGAqBwAS4W;KwPBApmGAqBwAS8f|#MMQBApmGAqBwAS4W;KwPBApmGAqBwAS8f|KwPBApmGAqBwAS8f" id="optionKwPBApmGAqBwAS8f">+ : Button</option>
+<option value="shape|480.0|239.0|162.0|139.0|#MMQBApmGAqBwAS4W;ptPBApmGAqBwAS8q|#MMQBApmGAqBwAS4W;ptPBApmGAqBwAS8q|ptPBApmGAqBwAS8q" id="optionptPBApmGAqBwAS8q">Rectangle : Rectangle</option>
+<option value="shape|497.0|256.0|100.0|30.0|#MMQBApmGAqBwAS4W;ZtPBApmGAqBwAS8s|#MMQBApmGAqBwAS4W;ZtPBApmGAqBwAS8s|ZtPBApmGAqBwAS8s" id="optionZtPBApmGAqBwAS8s">Producto : Label</option>
+<option value="shape|606.0|342.0|31.0|30.0|#MMQBApmGAqBwAS4W;5tPBApmGAqBwAS8w|#MMQBApmGAqBwAS4W;5tPBApmGAqBwAS8w|5tPBApmGAqBwAS8w" id="option5tPBApmGAqBwAS8w">+ : Button</option>
+<option value="shape|85.0|411.0|162.0|139.0|#MMQBApmGAqBwAS4W;ZavBApmGAqBwAS87|#MMQBApmGAqBwAS4W;ZavBApmGAqBwAS87|ZavBApmGAqBwAS87" id="optionZavBApmGAqBwAS87">Rectangle : Rectangle</option>
+<option value="shape|102.0|428.0|100.0|30.0|#MMQBApmGAqBwAS4W;5avBApmGAqBwAS89|#MMQBApmGAqBwAS4W;5avBApmGAqBwAS89|5avBApmGAqBwAS89" id="option5avBApmGAqBwAS89">Producto : Label</option>
+<option value="shape|211.0|514.0|31.0|30.0|#MMQBApmGAqBwAS4W;FavBApmGAqBwAS9B|#MMQBApmGAqBwAS4W;FavBApmGAqBwAS9B|FavBApmGAqBwAS9B" id="optionFavBApmGAqBwAS9B">+ : Button</option>
+<option value="shape|282.0|411.0|162.0|139.0|#MMQBApmGAqBwAS4W;57vBApmGAqBwAS9M|#MMQBApmGAqBwAS4W;57vBApmGAqBwAS9M|57vBApmGAqBwAS9M" id="option57vBApmGAqBwAS9M">Rectangle : Rectangle</option>
+<option value="shape|299.0|428.0|100.0|30.0|#MMQBApmGAqBwAS4W;57vBApmGAqBwAS9O|#MMQBApmGAqBwAS4W;57vBApmGAqBwAS9O|57vBApmGAqBwAS9O" id="option57vBApmGAqBwAS9O">Producto : Label</option>
+<option value="shape|408.0|514.0|31.0|30.0|#MMQBApmGAqBwAS4W;l7vBApmGAqBwAS9S|#MMQBApmGAqBwAS4W;l7vBApmGAqBwAS9S|l7vBApmGAqBwAS9S" id="optionl7vBApmGAqBwAS9S">+ : Button</option>
+<option value="shape|480.0|406.0|162.0|139.0|#MMQBApmGAqBwAS4W;8NfBApmGAqBwAS9d|#MMQBApmGAqBwAS4W;8NfBApmGAqBwAS9d|8NfBApmGAqBwAS9d" id="option8NfBApmGAqBwAS9d">Rectangle : Rectangle</option>
+<option value="shape|497.0|423.0|100.0|30.0|#MMQBApmGAqBwAS4W;CNfBApmGAqBwAS9f|#MMQBApmGAqBwAS4W;CNfBApmGAqBwAS9f|CNfBApmGAqBwAS9f" id="optionCNfBApmGAqBwAS9f">Producto : Label</option>
+<option value="shape|606.0|509.0|31.0|30.0|#MMQBApmGAqBwAS4W;SNfBApmGAqBwAS9j|#MMQBApmGAqBwAS4W;SNfBApmGAqBwAS9j|SNfBApmGAqBwAS9j" id="optionSNfBApmGAqBwAS9j">+ : Button</option>
+</select>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		<span data-value="MMQBApmGAqBwAS4W" style="display: none;" id="defaultState">
+		</span>
+		<span data-value="Desktop Wireframe - Desktop Wireframe3 - Anonimo Usuario le dan al bot&#xf3;n de carrito del producto-item deseado" style="display: none;" id="defaultPageTitleText">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagramMMQBApmGAqBwAS4W" src="../images/Desktop_Wireframe3_Anonimo_Usuario_le_dan_al_botn_de_carrito_del_productoitem_deseado.png" usemap="#diagramMMQBApmGAqBwAS4W_map" class="Image" width="1030" height="774"/>
+					<map name="diagramMMQBApmGAqBwAS4W_map">
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="606, 509, 637, 539" coords2="606, 509, 637, 539" shape="rect" alt="+:Button" id="areadiagramMMQBApmGAqBwAS4W_map_SNfBApmGAqBwAS9j" href="#MMQBApmGAqBwAS4W;SNfBApmGAqBwAS9j" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="497, 423, 597, 453" coords2="497, 423, 597, 453" shape="rect" alt="Producto:Label" id="areadiagramMMQBApmGAqBwAS4W_map_CNfBApmGAqBwAS9f" href="#MMQBApmGAqBwAS4W;CNfBApmGAqBwAS9f" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="480, 406, 642, 545" coords2="480, 406, 642, 545" shape="rect" alt="Rectangle:Rectangle" id="areadiagramMMQBApmGAqBwAS4W_map_8NfBApmGAqBwAS9d" href="#MMQBApmGAqBwAS4W;8NfBApmGAqBwAS9d" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="408, 514, 439, 544" coords2="408, 514, 439, 544" shape="rect" alt="+:Button" id="areadiagramMMQBApmGAqBwAS4W_map_l7vBApmGAqBwAS9S" href="#MMQBApmGAqBwAS4W;l7vBApmGAqBwAS9S" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="299, 428, 399, 458" coords2="299, 428, 399, 458" shape="rect" alt="Producto:Label" id="areadiagramMMQBApmGAqBwAS4W_map_57vBApmGAqBwAS9O" href="#MMQBApmGAqBwAS4W;57vBApmGAqBwAS9O" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="282, 411, 444, 550" coords2="282, 411, 444, 550" shape="rect" alt="Rectangle:Rectangle" id="areadiagramMMQBApmGAqBwAS4W_map_57vBApmGAqBwAS9M" href="#MMQBApmGAqBwAS4W;57vBApmGAqBwAS9M" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="211, 514, 242, 544" coords2="211, 514, 242, 544" shape="rect" alt="+:Button" id="areadiagramMMQBApmGAqBwAS4W_map_FavBApmGAqBwAS9B" href="#MMQBApmGAqBwAS4W;FavBApmGAqBwAS9B" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="102, 428, 202, 458" coords2="102, 428, 202, 458" shape="rect" alt="Producto:Label" id="areadiagramMMQBApmGAqBwAS4W_map_5avBApmGAqBwAS89" href="#MMQBApmGAqBwAS4W;5avBApmGAqBwAS89" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="85, 411, 247, 550" coords2="85, 411, 247, 550" shape="rect" alt="Rectangle:Rectangle" id="areadiagramMMQBApmGAqBwAS4W_map_ZavBApmGAqBwAS87" href="#MMQBApmGAqBwAS4W;ZavBApmGAqBwAS87" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="606, 342, 637, 372" coords2="606, 342, 637, 372" shape="rect" alt="+:Button" id="areadiagramMMQBApmGAqBwAS4W_map_5tPBApmGAqBwAS8w" href="#MMQBApmGAqBwAS4W;5tPBApmGAqBwAS8w" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="497, 256, 597, 286" coords2="497, 256, 597, 286" shape="rect" alt="Producto:Label" id="areadiagramMMQBApmGAqBwAS4W_map_ZtPBApmGAqBwAS8s" href="#MMQBApmGAqBwAS4W;ZtPBApmGAqBwAS8s" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="480, 239, 642, 378" coords2="480, 239, 642, 378" shape="rect" alt="Rectangle:Rectangle" id="areadiagramMMQBApmGAqBwAS4W_map_ptPBApmGAqBwAS8q" href="#MMQBApmGAqBwAS4W;ptPBApmGAqBwAS8q" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="408, 342, 439, 372" coords2="408, 342, 439, 372" shape="rect" alt="+:Button" id="areadiagramMMQBApmGAqBwAS4W_map_KwPBApmGAqBwAS8f" href="#MMQBApmGAqBwAS4W;KwPBApmGAqBwAS8f" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="299, 256, 399, 286" coords2="299, 256, 399, 286" shape="rect" alt="Producto:Label" id="areadiagramMMQBApmGAqBwAS4W_map_ywPBApmGAqBwAS8b" href="#MMQBApmGAqBwAS4W;ywPBApmGAqBwAS8b" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="282, 239, 444, 378" coords2="282, 239, 444, 378" shape="rect" alt="Rectangle:Rectangle" id="areadiagramMMQBApmGAqBwAS4W_map_SwPBApmGAqBwAS8Z" href="#MMQBApmGAqBwAS4W;SwPBApmGAqBwAS8Z" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="210, 341, 241, 371" coords2="210, 341, 241, 371" shape="rect" alt="+:Button" id="areadiagramMMQBApmGAqBwAS4W_map_YfdBApmGAqBwAS7e" href="#MMQBApmGAqBwAS4W;YfdBApmGAqBwAS7e" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="101, 256, 201, 286" coords2="101, 256, 201, 286" shape="rect" alt="Producto:Label" id="areadiagramMMQBApmGAqBwAS4W_map_dpYBApmGAqBwAS47" href="#MMQBApmGAqBwAS4W;dpYBApmGAqBwAS47" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="85, 239, 247, 377" coords2="85, 239, 247, 377" shape="rect" alt="Rectangle:Rectangle" id="areadiagramMMQBApmGAqBwAS4W_map_fbIBApmGAqBwAS41" href="#MMQBApmGAqBwAS4W;fbIBApmGAqBwAS41" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramMMQBApmGAqBwAS4W" coords="2, 2, 1026, 770" coords2="2, 2, 1026, 770" shape="rect" alt="Desktop Frame:Frame" id="areadiagramMMQBApmGAqBwAS4W_map_OMQBApmGAqBwAS4X" href="#MMQBApmGAqBwAS4W;OMQBApmGAqBwAS4X" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0" id="elementsMMQBApmGAqBwAS4W">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Display Text</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/WFDesktopFrame.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/WFDesktopFrame.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Desktop Frame : Frame</span>				</span>
+<a name="MMQBApmGAqBwAS4W;OMQBApmGAqBwAS4X"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/RoundedRectangle.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/RoundedRectangle.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Rectangle : Rectangle</span>				</span>
+<a name="MMQBApmGAqBwAS4W;fbIBApmGAqBwAS41"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto : Label</span>				</span>
+<a name="MMQBApmGAqBwAS4W;dpYBApmGAqBwAS47"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">+ : Button</span>				</span>
+<a name="MMQBApmGAqBwAS4W;YfdBApmGAqBwAS7e"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/RoundedRectangle.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/RoundedRectangle.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Rectangle : Rectangle</span>				</span>
+<a name="MMQBApmGAqBwAS4W;SwPBApmGAqBwAS8Z"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto : Label</span>				</span>
+<a name="MMQBApmGAqBwAS4W;ywPBApmGAqBwAS8b"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">+ : Button</span>				</span>
+<a name="MMQBApmGAqBwAS4W;KwPBApmGAqBwAS8f"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/RoundedRectangle.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/RoundedRectangle.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Rectangle : Rectangle</span>				</span>
+<a name="MMQBApmGAqBwAS4W;ptPBApmGAqBwAS8q"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto : Label</span>				</span>
+<a name="MMQBApmGAqBwAS4W;ZtPBApmGAqBwAS8s"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">+ : Button</span>				</span>
+<a name="MMQBApmGAqBwAS4W;5tPBApmGAqBwAS8w"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/RoundedRectangle.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/RoundedRectangle.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Rectangle : Rectangle</span>				</span>
+<a name="MMQBApmGAqBwAS4W;ZavBApmGAqBwAS87"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto : Label</span>				</span>
+<a name="MMQBApmGAqBwAS4W;5avBApmGAqBwAS89"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">+ : Button</span>				</span>
+<a name="MMQBApmGAqBwAS4W;FavBApmGAqBwAS9B"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/RoundedRectangle.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/RoundedRectangle.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Rectangle : Rectangle</span>				</span>
+<a name="MMQBApmGAqBwAS4W;57vBApmGAqBwAS9M"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto : Label</span>				</span>
+<a name="MMQBApmGAqBwAS4W;57vBApmGAqBwAS9O"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">+ : Button</span>				</span>
+<a name="MMQBApmGAqBwAS4W;l7vBApmGAqBwAS9S"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/RoundedRectangle.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/RoundedRectangle.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Rectangle : Rectangle</span>				</span>
+<a name="MMQBApmGAqBwAS4W;8NfBApmGAqBwAS9d"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto : Label</span>				</span>
+<a name="MMQBApmGAqBwAS4W;CNfBApmGAqBwAS9f"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">+ : Button</span>				</span>
+<a name="MMQBApmGAqBwAS4W;SNfBApmGAqBwAS9j"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="width:370px; height:255px; position: fixed; _position: absolute; overflow: scroll; background-color: #F0F0F0; top: 100px; left: 100px; padding: 10px; display: none;" id="wireframeStatesDialog">
+		<span data-value="Desktop Wireframe - Desktop Wireframe3 - Anonimo Usuario le dan al bot&#xf3;n de carrito del producto-item deseado" style="display: none;" id="pageTitleTextMMQBApmGAqBwAS4W">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style=" left: 30; top: 30; width: 340; height: 225; position: absolute; z-index: 10; background: white; border: black 3px solid; padding: 15px 20px 10px 20px; text-align: center;">
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShapeMMQBApmGAqBwAS4W', 'diagramMMQBApmGAqBwAS4W', 'none', 'elementsMMQBApmGAqBwAS4W', 'PageTitleText', 'pageTitleTextMMQBApmGAqBwAS4W')"><img src="../images/Desktop_Wireframe3_Anonimo_Usuario_le_dan_al_botn_de_carrito_del_productoitem_deseado_preview.png" class="Image" style=" width: 266; height: 200; border: none !important;"/>
+</a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShapeMMQBApmGAqBwAS4W', 'diagramMMQBApmGAqBwAS4W', 'none', 'elementsMMQBApmGAqBwAS4W', 'PageTitleText', 'pageTitleTextMMQBApmGAqBwAS4W')"><span style="color: black !important" class="TableContent ItemLink">Anonimo Usuario le dan al botón de carrito del producto-item deseado</span></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		ecommerce	</div>
+</body>
+</html>

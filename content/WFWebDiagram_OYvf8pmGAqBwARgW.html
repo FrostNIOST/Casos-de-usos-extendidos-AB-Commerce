@@ -1,0 +1,925 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Web Wireframe - detalles producto</title>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initWireframeDiagram();">
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		ecommerce	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Web Wireframe - detalles producto		</span>
+<a onclick="javascript: showVpLink('ecommerce.vpp://diagram/OYvf8pmGAqBwARgW', 'detalles producto\necommerce.vpp://diagram/OYvf8pmGAqBwARgW', 'detalles producto', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="auto" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;">
+			<tr>
+				<td>
+<a href="javascript:showWireframeStatesDialog()"><span class="TableContent ItemLink">Show State Overview</span></a>				</td>
+				<td width="10px">
+				</td>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0" id="selectShape5Yvf8pmGAqBwARgY">
+						<tr>
+							<td>
+<span class="TableContent">Jump to:</span>								<select class="TableContent" onChange="scrollWin('diagram5Yvf8pmGAqBwARgY', this.value);hideLinkPopup();showSpotLight('diagram5Yvf8pmGAqBwARgY', this.value)">
+<option value="">Please select an element</option>
+<option value="shape|2.0|2.0|1024.0|768.0|#5Yvf8pmGAqBwARgY;Q4vf8pmGAqBwARgZ|#5Yvf8pmGAqBwARgY;Q4vf8pmGAqBwARgZ|Q4vf8pmGAqBwARgZ" id="optionQ4vf8pmGAqBwARgZ">Web Browser : Browser</option>
+<option value="shape|666.0|125.0|300.0|45.0|#5Yvf8pmGAqBwARgY;b5w_8pmGAqBwARg.|#5Yvf8pmGAqBwARgY;b5w_8pmGAqBwARg.|b5w_8pmGAqBwARg." id="optionb5w_8pmGAqBwARg.">Button Group : Button Group</option>
+<option value="shape|34.0|112.0|78.0|70.0|#5Yvf8pmGAqBwARgY;uFw_8pmGAqBwARhN|#5Yvf8pmGAqBwARgY;uFw_8pmGAqBwARhN|uFw_8pmGAqBwARhN" id="optionuFw_8pmGAqBwARhN">Image : Image</option>
+<option value="shape|132.0|128.0|147.0|39.0|#5Yvf8pmGAqBwARgY;jFw_8pmGAqBwARhR|#5Yvf8pmGAqBwARgY;jFw_8pmGAqBwARhR|jFw_8pmGAqBwARhR" id="optionjFw_8pmGAqBwARhR">AB-Commerce : Text Field</option>
+<option value="shape|29.0|196.0|971.0|247.0|#5Yvf8pmGAqBwARgY;zlw_8pmGAqBwARhn|#5Yvf8pmGAqBwARgY;zlw_8pmGAqBwARhn|zlw_8pmGAqBwARhn" id="optionzlw_8pmGAqBwARhn">Image : Image</option>
+<option value="shape|34.0|477.0|146.0|131.0|#5Yvf8pmGAqBwARgY;m1w_8pmGAqBwARiE|#5Yvf8pmGAqBwARgY;m1w_8pmGAqBwARiE|m1w_8pmGAqBwARiE" id="optionm1w_8pmGAqBwARiE">Image : Image</option>
+<option value="shape|34.0|608.0|100.0|143.0|#5Yvf8pmGAqBwARgY;xzJ_8pmGAqBwARk9|#5Yvf8pmGAqBwARgY;xzJ_8pmGAqBwARk9|xzJ_8pmGAqBwARk9" id="optionxzJ_8pmGAqBwARk9">Producto 1
+
+Descripción
+
+Ver más : Label</option>
+<option value="shape|442.0|477.0|146.0|131.0|#5Yvf8pmGAqBwARgY;l1w_8pmGAqBwARiI|#5Yvf8pmGAqBwARgY;l1w_8pmGAqBwARiI|l1w_8pmGAqBwARiI" id="optionl1w_8pmGAqBwARiI">Image : Image</option>
+<option value="shape|238.0|477.0|146.0|131.0|#5Yvf8pmGAqBwARgY;31w_8pmGAqBwARiM|#5Yvf8pmGAqBwARgY;31w_8pmGAqBwARiM|31w_8pmGAqBwARiM" id="option31w_8pmGAqBwARiM">Image : Image</option>
+<option value="shape|828.0|477.0|146.0|131.0|#5Yvf8pmGAqBwARgY;MNw_8pmGAqBwARiQ|#5Yvf8pmGAqBwARgY;MNw_8pmGAqBwARiQ|MNw_8pmGAqBwARiQ" id="optionMNw_8pmGAqBwARiQ">Image : Image</option>
+<option value="shape|635.0|477.0|146.0|131.0|#5Yvf8pmGAqBwARgY;mNw_8pmGAqBwARiU|#5Yvf8pmGAqBwARgY;mNw_8pmGAqBwARiU|mNw_8pmGAqBwARiU" id="optionmNw_8pmGAqBwARiU">Image : Image</option>
+<option value="shape|308.0|125.0|328.0|45.0|#5Yvf8pmGAqBwARgY;DNw_8pmGAqBwARid|#5Yvf8pmGAqBwARgY;DNw_8pmGAqBwARid|DNw_8pmGAqBwARid" id="optionDNw_8pmGAqBwARid">Input Group : Input Group</option>
+<option value="shape|394.0|136.0|100.0|23.0|#5Yvf8pmGAqBwARgY;pNw_8pmGAqBwARiY|#5Yvf8pmGAqBwARgY;pNw_8pmGAqBwARiY|pNw_8pmGAqBwARiY" id="optionpNw_8pmGAqBwARiY">Label : Label</option>
+<option value="shape|895.0|125.0|101.0|45.0|#5Yvf8pmGAqBwARgY;qz8_8pmGAqBwARjs|#5Yvf8pmGAqBwARgY;qz8_8pmGAqBwARjs|qz8_8pmGAqBwARjs" id="optionqz8_8pmGAqBwARjs">Dropdown : Dropdown</option>
+<option value="shape|237.0|608.0|100.0|143.0|#5Yvf8pmGAqBwARgY;QlHAWpmFS_iojTr0|#5Yvf8pmGAqBwARgY;QlHAWpmFS_iojTr0|QlHAWpmFS_iojTr0" id="optionQlHAWpmFS_iojTr0">Producto 1
+
+Descripción
+
+Ver más : Label</option>
+<option value="shape|441.0|608.0|100.0|143.0|#5Yvf8pmGAqBwARgY;7fnAWpmFS_iojTsQ|#5Yvf8pmGAqBwARgY;7fnAWpmFS_iojTsQ|7fnAWpmFS_iojTsQ" id="option7fnAWpmFS_iojTsQ">Producto 1
+
+Descripción
+
+Ver más : Label</option>
+<option value="shape|635.0|608.0|100.0|143.0|#5Yvf8pmGAqBwARgY;DvXAWpmFS_iojTsd|#5Yvf8pmGAqBwARgY;DvXAWpmFS_iojTsd|DvXAWpmFS_iojTsd" id="optionDvXAWpmFS_iojTsd">Producto 1
+
+Descripción
+
+Ver más : Label</option>
+<option value="shape|829.0|608.0|100.0|143.0|#5Yvf8pmGAqBwARgY;Xf3AWpmFS_iojTsq|#5Yvf8pmGAqBwARgY;Xf3AWpmFS_iojTsq|Xf3AWpmFS_iojTsq" id="optionXf3AWpmFS_iojTsq">Producto 1
+
+Descripción
+
+Ver más : Label</option>
+</select>							</td>
+						</tr>
+					</table>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0" style="display: none;" id="selectShapeC0r_8pmGAqBwARl7">
+						<tr>
+							<td>
+<span class="TableContent">Jump to:</span>								<select class="TableContent" onChange="scrollWin('diagramC0r_8pmGAqBwARl7', this.value);hideLinkPopup();showSpotLight('diagramC0r_8pmGAqBwARl7', this.value)">
+<option value="">Please select an element</option>
+<option value="shape|2.0|2.0|1024.0|768.0|#C0r_8pmGAqBwARl7;Q4vf8pmGAqBwARgZ|#C0r_8pmGAqBwARl7;Q4vf8pmGAqBwARgZ|Q4vf8pmGAqBwARgZ" id="optionQ4vf8pmGAqBwARgZ">Web Browser : Browser</option>
+<option value="shape|666.0|125.0|300.0|45.0|#C0r_8pmGAqBwARl7;b5w_8pmGAqBwARg.|#C0r_8pmGAqBwARl7;b5w_8pmGAqBwARg.|b5w_8pmGAqBwARg." id="optionb5w_8pmGAqBwARg.">Button Group : Button Group</option>
+<option value="shape|34.0|112.0|78.0|70.0|#C0r_8pmGAqBwARl7;uFw_8pmGAqBwARhN|#C0r_8pmGAqBwARl7;uFw_8pmGAqBwARhN|uFw_8pmGAqBwARhN" id="optionuFw_8pmGAqBwARhN">Image : Image</option>
+<option value="shape|132.0|128.0|147.0|39.0|#C0r_8pmGAqBwARl7;jFw_8pmGAqBwARhR|#C0r_8pmGAqBwARl7;jFw_8pmGAqBwARhR|jFw_8pmGAqBwARhR" id="optionjFw_8pmGAqBwARhR">AB-Commerce : Text Field</option>
+<option value="shape|29.0|196.0|971.0|247.0|#C0r_8pmGAqBwARl7;zlw_8pmGAqBwARhn|#C0r_8pmGAqBwARl7;zlw_8pmGAqBwARhn|zlw_8pmGAqBwARhn" id="optionzlw_8pmGAqBwARhn">Image : Image</option>
+<option value="shape|34.0|469.0|148.0|218.0|#C0r_8pmGAqBwARl7;xzJ_8pmGAqBwARk9|#C0r_8pmGAqBwARl7;xzJ_8pmGAqBwARk9|xzJ_8pmGAqBwARk9" id="optionxzJ_8pmGAqBwARk9">Producto 1
+
+Descripción
+
+ : Label</option>
+<option value="shape|308.0|125.0|328.0|45.0|#C0r_8pmGAqBwARl7;DNw_8pmGAqBwARid|#C0r_8pmGAqBwARl7;DNw_8pmGAqBwARid|DNw_8pmGAqBwARid" id="optionDNw_8pmGAqBwARid">Input Group : Input Group</option>
+<option value="shape|394.0|136.0|100.0|23.0|#C0r_8pmGAqBwARl7;pNw_8pmGAqBwARiY|#C0r_8pmGAqBwARl7;pNw_8pmGAqBwARiY|pNw_8pmGAqBwARiY" id="optionpNw_8pmGAqBwARiY">Label : Label</option>
+<option value="shape|895.0|125.0|101.0|45.0|#C0r_8pmGAqBwARl7;qz8_8pmGAqBwARjs|#C0r_8pmGAqBwARl7;qz8_8pmGAqBwARjs|qz8_8pmGAqBwARjs" id="optionqz8_8pmGAqBwARjs">Dropdown : Dropdown</option>
+<option value="shape|886.0|472.0|110.0|30.0|#C0r_8pmGAqBwARl7;SvIACpmGAqBwARpH|#C0r_8pmGAqBwARl7;SvIACpmGAqBwARpH|SvIACpmGAqBwARpH" id="optionSvIACpmGAqBwARpH">Existencias:   98 : Label</option>
+<option value="shape|237.0|608.0|100.0|143.0|#C0r_8pmGAqBwARl7;QlHAWpmFS_iojTr0|#C0r_8pmGAqBwARl7;QlHAWpmFS_iojTr0|QlHAWpmFS_iojTr0" id="optionQlHAWpmFS_iojTr0">Producto 1
+
+Descripción
+
+Ver más : Label</option>
+<option value="shape|441.0|608.0|100.0|143.0|#C0r_8pmGAqBwARl7;7fnAWpmFS_iojTsQ|#C0r_8pmGAqBwARl7;7fnAWpmFS_iojTsQ|7fnAWpmFS_iojTsQ" id="option7fnAWpmFS_iojTsQ">Producto 1
+
+Descripción
+
+Ver más : Label</option>
+<option value="shape|635.0|608.0|100.0|143.0|#C0r_8pmGAqBwARl7;DvXAWpmFS_iojTsd|#C0r_8pmGAqBwARl7;DvXAWpmFS_iojTsd|DvXAWpmFS_iojTsd" id="optionDvXAWpmFS_iojTsd">Producto 1
+
+Descripción
+
+Ver más : Label</option>
+<option value="shape|829.0|608.0|100.0|143.0|#C0r_8pmGAqBwARl7;Xf3AWpmFS_iojTsq|#C0r_8pmGAqBwARl7;Xf3AWpmFS_iojTsq|Xf3AWpmFS_iojTsq" id="optionXf3AWpmFS_iojTsq">Producto 1
+
+Descripción
+
+Ver más : Label</option>
+<option value="shape|164.0|514.0|337.0|22.0|#C0r_8pmGAqBwARl7;Ir0wLpmFYEDOHYYE|#C0r_8pmGAqBwARl7;Ir0wLpmFYEDOHYYE|Ir0wLpmFYEDOHYYE" id="optionIr0wLpmFYEDOHYYE">Label : Label</option>
+<option value="shape|164.0|553.0|707.0|22.0|#C0r_8pmGAqBwARl7;hocwLpmFYEDOHYYK|#C0r_8pmGAqBwARl7;hocwLpmFYEDOHYYK|hocwLpmFYEDOHYYK" id="optionhocwLpmFYEDOHYYK">Label : Label</option>
+<option value="shape|315.0|581.0|20.0|22.0|#C0r_8pmGAqBwARl7;O4cwLpmFYEDOHYYZ|#C0r_8pmGAqBwARl7;O4cwLpmFYEDOHYYZ|O4cwLpmFYEDOHYYZ" id="optionO4cwLpmFYEDOHYYZ">Label : Label</option>
+</select>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		<span data-value="5Yvf8pmGAqBwARgY" style="display: none;" id="defaultState">
+		</span>
+		<span data-value="Web Wireframe - detalles producto - Al selecionar un producto,Usuario da click en &#x22;&#x22;Ver m&#xe1;s&#x22;" style="display: none;" id="defaultPageTitleText">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram5Yvf8pmGAqBwARgY" src="../images/detalles_producto_Al_selecionar_un_productoUsuario_da_click_en_Ver_ms.png" usemap="#diagram5Yvf8pmGAqBwARgY_map" class="Image" width="1030" height="774"/>
+					<map name="diagram5Yvf8pmGAqBwARgY_map">
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="829, 608, 929, 751" coords2="829, 608, 929, 751" shape="rect" alt="Producto 1
+
+Descripción
+
+Ver más:Label" id="areadiagram5Yvf8pmGAqBwARgY_map_Xf3AWpmFS_iojTsq" href="#5Yvf8pmGAqBwARgY;Xf3AWpmFS_iojTsq" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="635, 608, 735, 751" coords2="635, 608, 735, 751" shape="rect" alt="Producto 1
+
+Descripción
+
+Ver más:Label" id="areadiagram5Yvf8pmGAqBwARgY_map_DvXAWpmFS_iojTsd" href="#5Yvf8pmGAqBwARgY;DvXAWpmFS_iojTsd" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="441, 608, 541, 751" coords2="441, 608, 541, 751" shape="rect" alt="Producto 1
+
+Descripción
+
+Ver más:Label" id="areadiagram5Yvf8pmGAqBwARgY_map_7fnAWpmFS_iojTsQ" href="#5Yvf8pmGAqBwARgY;7fnAWpmFS_iojTsQ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="237, 608, 337, 751" coords2="237, 608, 337, 751" shape="rect" alt="Producto 1
+
+Descripción
+
+Ver más:Label" id="areadiagram5Yvf8pmGAqBwARgY_map_QlHAWpmFS_iojTr0" href="#5Yvf8pmGAqBwARgY;QlHAWpmFS_iojTr0" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="895, 125, 996, 170" coords2="895, 125, 996, 170" shape="rect" alt="Dropdown:Dropdown" id="areadiagram5Yvf8pmGAqBwARgY_map_qz8_8pmGAqBwARjs" href="#5Yvf8pmGAqBwARgY;qz8_8pmGAqBwARjs" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="394, 136, 494, 159" coords2="394, 136, 494, 159" shape="rect" alt="Label:Label" id="areadiagram5Yvf8pmGAqBwARgY_map_pNw_8pmGAqBwARiY" href="#5Yvf8pmGAqBwARgY;pNw_8pmGAqBwARiY" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="308, 125, 636, 170" coords2="308, 125, 636, 170" shape="rect" alt="Input Group:Input Group" id="areadiagram5Yvf8pmGAqBwARgY_map_DNw_8pmGAqBwARid" href="#5Yvf8pmGAqBwARgY;DNw_8pmGAqBwARid" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="635, 477, 781, 608" coords2="635, 477, 781, 608" shape="rect" alt="Image:Image" id="areadiagram5Yvf8pmGAqBwARgY_map_mNw_8pmGAqBwARiU" href="#5Yvf8pmGAqBwARgY;mNw_8pmGAqBwARiU" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="828, 477, 974, 608" coords2="828, 477, 974, 608" shape="rect" alt="Image:Image" id="areadiagram5Yvf8pmGAqBwARgY_map_MNw_8pmGAqBwARiQ" href="#5Yvf8pmGAqBwARgY;MNw_8pmGAqBwARiQ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="238, 477, 384, 608" coords2="238, 477, 384, 608" shape="rect" alt="Image:Image" id="areadiagram5Yvf8pmGAqBwARgY_map_31w_8pmGAqBwARiM" href="#5Yvf8pmGAqBwARgY;31w_8pmGAqBwARiM" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="442, 477, 588, 608" coords2="442, 477, 588, 608" shape="rect" alt="Image:Image" id="areadiagram5Yvf8pmGAqBwARgY_map_l1w_8pmGAqBwARiI" href="#5Yvf8pmGAqBwARgY;l1w_8pmGAqBwARiI" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="34, 608, 134, 751" coords2="34, 608, 134, 751" shape="rect" alt="Producto 1
+
+Descripción
+
+Ver más:Label" id="areadiagram5Yvf8pmGAqBwARgY_map_xzJ_8pmGAqBwARk9" href="#5Yvf8pmGAqBwARgY;xzJ_8pmGAqBwARk9" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="34, 477, 180, 608" coords2="34, 477, 180, 608" shape="rect" alt="Image:Image" id="areadiagram5Yvf8pmGAqBwARgY_map_m1w_8pmGAqBwARiE" href="#5Yvf8pmGAqBwARgY;m1w_8pmGAqBwARiE" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="29, 196, 1000, 443" coords2="29, 196, 1000, 443" shape="rect" alt="Image:Image" id="areadiagram5Yvf8pmGAqBwARgY_map_zlw_8pmGAqBwARhn" href="#5Yvf8pmGAqBwARgY;zlw_8pmGAqBwARhn" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="132, 128, 279, 167" coords2="132, 128, 279, 167" shape="rect" alt="AB-Commerce:Text Field" id="areadiagram5Yvf8pmGAqBwARgY_map_jFw_8pmGAqBwARhR" href="#5Yvf8pmGAqBwARgY;jFw_8pmGAqBwARhR" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="34, 112, 112, 182" coords2="34, 112, 112, 182" shape="rect" alt="Image:Image" id="areadiagram5Yvf8pmGAqBwARgY_map_uFw_8pmGAqBwARhN" href="#5Yvf8pmGAqBwARgY;uFw_8pmGAqBwARhN" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="666, 125, 966, 170" coords2="666, 125, 966, 170" shape="rect" alt="Button Group:Button Group" id="areadiagram5Yvf8pmGAqBwARgY_map_b5w_8pmGAqBwARg." href="#5Yvf8pmGAqBwARgY;b5w_8pmGAqBwARg." onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram5Yvf8pmGAqBwARgY" coords="2, 2, 1026, 770" coords2="2, 2, 1026, 770" shape="rect" alt="Web Browser:Browser" id="areadiagram5Yvf8pmGAqBwARgY_map_Q4vf8pmGAqBwARgZ" href="#5Yvf8pmGAqBwARgY;Q4vf8pmGAqBwARgZ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+					<img id="diagramC0r_8pmGAqBwARl7" src="../images/detalles_producto_Despliega_los_detalles_del_producto.png" usemap="#diagramC0r_8pmGAqBwARl7_map" class="Image" width="1030" height="774" style="display: none;"/>
+					<map name="diagramC0r_8pmGAqBwARl7_map">
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="315, 581, 335, 603" coords2="315, 581, 335, 603" shape="rect" alt="Label:Label" id="areadiagramC0r_8pmGAqBwARl7_map_O4cwLpmFYEDOHYYZ" href="#C0r_8pmGAqBwARl7;O4cwLpmFYEDOHYYZ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="164, 553, 871, 575" coords2="164, 553, 871, 575" shape="rect" alt="Label:Label" id="areadiagramC0r_8pmGAqBwARl7_map_hocwLpmFYEDOHYYK" href="#C0r_8pmGAqBwARl7;hocwLpmFYEDOHYYK" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="164, 514, 501, 536" coords2="164, 514, 501, 536" shape="rect" alt="Label:Label" id="areadiagramC0r_8pmGAqBwARl7_map_Ir0wLpmFYEDOHYYE" href="#C0r_8pmGAqBwARl7;Ir0wLpmFYEDOHYYE" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="829, 608, 929, 751" coords2="829, 608, 929, 751" shape="rect" alt="Producto 1
+
+Descripción
+
+Ver más:Label" id="areadiagramC0r_8pmGAqBwARl7_map_Xf3AWpmFS_iojTsq" href="#C0r_8pmGAqBwARl7;Xf3AWpmFS_iojTsq" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="635, 608, 735, 751" coords2="635, 608, 735, 751" shape="rect" alt="Producto 1
+
+Descripción
+
+Ver más:Label" id="areadiagramC0r_8pmGAqBwARl7_map_DvXAWpmFS_iojTsd" href="#C0r_8pmGAqBwARl7;DvXAWpmFS_iojTsd" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="441, 608, 541, 751" coords2="441, 608, 541, 751" shape="rect" alt="Producto 1
+
+Descripción
+
+Ver más:Label" id="areadiagramC0r_8pmGAqBwARl7_map_7fnAWpmFS_iojTsQ" href="#C0r_8pmGAqBwARl7;7fnAWpmFS_iojTsQ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="237, 608, 337, 751" coords2="237, 608, 337, 751" shape="rect" alt="Producto 1
+
+Descripción
+
+Ver más:Label" id="areadiagramC0r_8pmGAqBwARl7_map_QlHAWpmFS_iojTr0" href="#C0r_8pmGAqBwARl7;QlHAWpmFS_iojTr0" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="886, 472, 996, 502" coords2="886, 472, 996, 502" shape="rect" alt="Existencias:   98:Label" id="areadiagramC0r_8pmGAqBwARl7_map_SvIACpmGAqBwARpH" href="#C0r_8pmGAqBwARl7;SvIACpmGAqBwARpH" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="895, 125, 996, 170" coords2="895, 125, 996, 170" shape="rect" alt="Dropdown:Dropdown" id="areadiagramC0r_8pmGAqBwARl7_map_qz8_8pmGAqBwARjs" href="#C0r_8pmGAqBwARl7;qz8_8pmGAqBwARjs" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="394, 136, 494, 159" coords2="394, 136, 494, 159" shape="rect" alt="Label:Label" id="areadiagramC0r_8pmGAqBwARl7_map_pNw_8pmGAqBwARiY" href="#C0r_8pmGAqBwARl7;pNw_8pmGAqBwARiY" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="308, 125, 636, 170" coords2="308, 125, 636, 170" shape="rect" alt="Input Group:Input Group" id="areadiagramC0r_8pmGAqBwARl7_map_DNw_8pmGAqBwARid" href="#C0r_8pmGAqBwARl7;DNw_8pmGAqBwARid" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="34, 469, 182, 687" coords2="34, 469, 182, 687" shape="rect" alt="Producto 1
+
+Descripción
+
+:Label" id="areadiagramC0r_8pmGAqBwARl7_map_xzJ_8pmGAqBwARk9" href="#C0r_8pmGAqBwARl7;xzJ_8pmGAqBwARk9" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="29, 196, 1000, 443" coords2="29, 196, 1000, 443" shape="rect" alt="Image:Image" id="areadiagramC0r_8pmGAqBwARl7_map_zlw_8pmGAqBwARhn" href="#C0r_8pmGAqBwARl7;zlw_8pmGAqBwARhn" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="132, 128, 279, 167" coords2="132, 128, 279, 167" shape="rect" alt="AB-Commerce:Text Field" id="areadiagramC0r_8pmGAqBwARl7_map_jFw_8pmGAqBwARhR" href="#C0r_8pmGAqBwARl7;jFw_8pmGAqBwARhR" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="34, 112, 112, 182" coords2="34, 112, 112, 182" shape="rect" alt="Image:Image" id="areadiagramC0r_8pmGAqBwARl7_map_uFw_8pmGAqBwARhN" href="#C0r_8pmGAqBwARl7;uFw_8pmGAqBwARhN" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="666, 125, 966, 170" coords2="666, 125, 966, 170" shape="rect" alt="Button Group:Button Group" id="areadiagramC0r_8pmGAqBwARl7_map_b5w_8pmGAqBwARg." href="#C0r_8pmGAqBwARl7;b5w_8pmGAqBwARg." onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramC0r_8pmGAqBwARl7" coords="2, 2, 1026, 770" coords2="2, 2, 1026, 770" shape="rect" alt="Web Browser:Browser" id="areadiagramC0r_8pmGAqBwARl7_map_Q4vf8pmGAqBwARgZ" href="#C0r_8pmGAqBwARl7;Q4vf8pmGAqBwARgZ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0" id="elements5Yvf8pmGAqBwARgY">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Display Text</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Browser.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Browser.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Web Browser : Browser</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;Q4vf8pmGAqBwARgZ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ButtonGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ButtonGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Button Group : Button Group</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;b5w_8pmGAqBwARg."></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;uFw_8pmGAqBwARhN"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/TextField.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/TextField.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">AB-Commerce : Text Field</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;jFw_8pmGAqBwARhR"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;zlw_8pmGAqBwARhn"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;m1w_8pmGAqBwARiE"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto 1<br><br>Descripción<br><br>Ver más : Label</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;xzJ_8pmGAqBwARk9"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;l1w_8pmGAqBwARiI"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;31w_8pmGAqBwARiM"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;MNw_8pmGAqBwARiQ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;mNw_8pmGAqBwARiU"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InputGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InputGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Input Group : Input Group</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;DNw_8pmGAqBwARid"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;pNw_8pmGAqBwARiY"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Dropdown.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Dropdown.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Dropdown : Dropdown</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;qz8_8pmGAqBwARjs"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto 1<br><br>Descripción<br><br>Ver más : Label</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;QlHAWpmFS_iojTr0"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto 1<br><br>Descripción<br><br>Ver más : Label</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;7fnAWpmFS_iojTsQ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto 1<br><br>Descripción<br><br>Ver más : Label</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;DvXAWpmFS_iojTsd"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto 1<br><br>Descripción<br><br>Ver más : Label</span>				</span>
+<a name="5Yvf8pmGAqBwARgY;Xf3AWpmFS_iojTsq"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0" style="display: none;" id="elementsC0r_8pmGAqBwARl7">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Display Text</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Browser.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Browser.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Web Browser : Browser</span>				</span>
+<a name="C0r_8pmGAqBwARl7;Q4vf8pmGAqBwARgZ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ButtonGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ButtonGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Button Group : Button Group</span>				</span>
+<a name="C0r_8pmGAqBwARl7;b5w_8pmGAqBwARg."></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="C0r_8pmGAqBwARl7;uFw_8pmGAqBwARhN"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/TextField.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/TextField.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">AB-Commerce : Text Field</span>				</span>
+<a name="C0r_8pmGAqBwARl7;jFw_8pmGAqBwARhR"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="C0r_8pmGAqBwARl7;zlw_8pmGAqBwARhn"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto 1<br><br>Descripción<br><br> : Label</span>				</span>
+<a name="C0r_8pmGAqBwARl7;xzJ_8pmGAqBwARk9"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InputGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InputGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Input Group : Input Group</span>				</span>
+<a name="C0r_8pmGAqBwARl7;DNw_8pmGAqBwARid"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="C0r_8pmGAqBwARl7;pNw_8pmGAqBwARiY"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Dropdown.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Dropdown.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Dropdown : Dropdown</span>				</span>
+<a name="C0r_8pmGAqBwARl7;qz8_8pmGAqBwARjs"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Existencias:   98 : Label</span>				</span>
+<a name="C0r_8pmGAqBwARl7;SvIACpmGAqBwARpH"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto 1<br><br>Descripción<br><br>Ver más : Label</span>				</span>
+<a name="C0r_8pmGAqBwARl7;QlHAWpmFS_iojTr0"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto 1<br><br>Descripción<br><br>Ver más : Label</span>				</span>
+<a name="C0r_8pmGAqBwARl7;7fnAWpmFS_iojTsQ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto 1<br><br>Descripción<br><br>Ver más : Label</span>				</span>
+<a name="C0r_8pmGAqBwARl7;DvXAWpmFS_iojTsd"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Producto 1<br><br>Descripción<br><br>Ver más : Label</span>				</span>
+<a name="C0r_8pmGAqBwARl7;Xf3AWpmFS_iojTsq"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="C0r_8pmGAqBwARl7;Ir0wLpmFYEDOHYYE"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="C0r_8pmGAqBwARl7;hocwLpmFYEDOHYYK"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="C0r_8pmGAqBwARl7;O4cwLpmFYEDOHYYZ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="width:370px; height:680px; position: fixed; _position: absolute; overflow: scroll; background-color: #F0F0F0; top: 100px; left: 100px; padding: 10px; display: none;" id="wireframeStatesDialog">
+		<span data-value="Web Wireframe - detalles producto - Al selecionar un producto,Usuario da click en &#x22;&#x22;Ver m&#xe1;s&#x22;" style="display: none;" id="pageTitleText5Yvf8pmGAqBwARgY">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style=" left: 30; top: 30; width: 340; height: 225; position: absolute; z-index: 10; background: white; border: black 3px solid; padding: 15px 20px 10px 20px; text-align: center;">
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShape5Yvf8pmGAqBwARgY', 'diagram5Yvf8pmGAqBwARgY', 'none', 'elements5Yvf8pmGAqBwARgY', 'PageTitleText', 'pageTitleText5Yvf8pmGAqBwARgY')"><img src="../images/detalles_producto_Al_selecionar_un_productoUsuario_da_click_en_Ver_ms_preview.png" class="Image" style=" width: 266; height: 200; border: none !important;"/>
+</a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShape5Yvf8pmGAqBwARgY', 'diagram5Yvf8pmGAqBwARgY', 'none', 'elements5Yvf8pmGAqBwARgY', 'PageTitleText', 'pageTitleText5Yvf8pmGAqBwARgY')"><span style="color: black !important" class="TableContent ItemLink">Al selecionar un producto,Usuario da click en ""Ver más"</span></a>				</td>
+			</tr>
+		</table>
+		<div style="position:absolute; z-index:2; width: 3px; height: 40px; left: 200px; top: 245px; background: black; -webkit-transform: rotate(0deg); -moz-transform: rotate(0deg); -o-transform: rotate(0deg); -ms-transform: rotate(0deg); transform: rotate(0deg); -webkit-transform-origin: 0 0; -moz-transform-origin: 0 0; -o-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0;">
+		</div>
+		<div style="position:absolute; z-index:2; width: 3px; height: 70px; left: 200px; top: 285px; background: black; -webkit-transform: rotate(0deg); -moz-transform: rotate(0deg); -o-transform: rotate(0deg); -ms-transform: rotate(0deg); transform: rotate(0deg); -webkit-transform-origin: 0 0; -moz-transform-origin: 0 0; -o-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0;">
+		</div>
+		<span data-value="Web Wireframe - detalles producto - Despliega los detalles del producto" style="display: none;" id="pageTitleTextC0r_8pmGAqBwARl7">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style=" left: 30; top: 355; width: 340; height: 225; position: absolute; z-index: 10; background: white; border: black 3px solid; padding: 15px 20px 10px 20px; text-align: center;">
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShapeC0r_8pmGAqBwARl7', 'diagramC0r_8pmGAqBwARl7', 'none', 'elementsC0r_8pmGAqBwARl7', 'PageTitleText', 'pageTitleTextC0r_8pmGAqBwARl7')"><img src="../images/detalles_producto_Despliega_los_detalles_del_producto_preview.png" class="Image" style=" width: 266; height: 200; border: none !important;"/>
+</a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShapeC0r_8pmGAqBwARl7', 'diagramC0r_8pmGAqBwARl7', 'none', 'elementsC0r_8pmGAqBwARl7', 'PageTitleText', 'pageTitleTextC0r_8pmGAqBwARl7')"><span style="color: black !important" class="TableContent ItemLink">Despliega los detalles del producto</span></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		ecommerce	</div>
+</body>
+</html>

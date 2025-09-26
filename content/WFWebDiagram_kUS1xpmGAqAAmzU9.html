@@ -1,0 +1,2263 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Web Wireframe - Formulario de cancelación de facturas</title>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initWireframeDiagram();">
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		ecommerce	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Web Wireframe - Formulario de cancelación de facturas		</span>
+<a onclick="javascript: showVpLink('ecommerce.vpp://diagram/kUS1xpmGAqAAmzU9', 'Formulario de cancelaci&#xf3;n de facturas\necommerce.vpp://diagram/kUS1xpmGAqAAmzU9', 'Formulario de cancelaci&#xf3;n de facturas', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="auto" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;">
+			<tr>
+				<td>
+<a href="javascript:showWireframeStatesDialog()"><span class="TableContent ItemLink">Show State Overview</span></a>				</td>
+				<td width="10px">
+				</td>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0" id="selectShape0US1xpmGAqAAmzU_">
+						<tr>
+							<td>
+<span class="TableContent">Jump to:</span>								<select class="TableContent" onChange="scrollWin('diagram0US1xpmGAqAAmzU_', this.value);hideLinkPopup();showSpotLight('diagram0US1xpmGAqAAmzU_', this.value)">
+<option value="">Please select an element</option>
+<option value="shape|2.0|2.0|1024.0|692.0|#0US1xpmGAqAAmzU_;6US1xpmGAqAAmzVA|#0US1xpmGAqAAmzU_;6US1xpmGAqAAmzVA|6US1xpmGAqAAmzVA" id="option6US1xpmGAqAAmzVA">Web Browser : Browser</option>
+<option value="shape|48.0|592.0|657.0|23.0|#0US1xpmGAqAAmzU_;_u7NxpmGAqAAmzVi|#0US1xpmGAqAAmzU_;_u7NxpmGAqAAmzVi|_u7NxpmGAqAAmzVi" id="option_u7NxpmGAqAAmzVi">Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra : Label</option>
+<option value="shape|666.0|104.0|300.0|45.0|#0US1xpmGAqAAmzU_;ULOtxpmGAqAAmzXp|#0US1xpmGAqAAmzU_;ULOtxpmGAqAAmzXp|ULOtxpmGAqAAmzXp" id="optionULOtxpmGAqAAmzXp">Button Group : Button Group</option>
+<option value="shape|895.0|104.0|97.0|45.0|#0US1xpmGAqAAmzU_;8LOtxpmGAqAAmzXz|#0US1xpmGAqAAmzU_;8LOtxpmGAqAAmzXz|8LOtxpmGAqAAmzXz" id="option8LOtxpmGAqAAmzXz">Dropdown : Dropdown</option>
+<option value="shape|132.0|107.0|147.0|39.0|#0US1xpmGAqAAmzU_;KLOtxpmGAqAAmzX4|#0US1xpmGAqAAmzU_;KLOtxpmGAqAAmzX4|KLOtxpmGAqAAmzX4" id="optionKLOtxpmGAqAAmzX4">AB-Commerce : Text Field</option>
+<option value="shape|308.0|104.0|328.0|45.0|#0US1xpmGAqAAmzU_;2LOtxpmGAqAAmzYB|#0US1xpmGAqAAmzU_;2LOtxpmGAqAAmzYB|2LOtxpmGAqAAmzYB" id="option2LOtxpmGAqAAmzYB">Input Group : Input Group</option>
+<option value="shape|394.0|115.0|100.0|23.0|#0US1xpmGAqAAmzU_;6LOtxpmGAqAAmzX8|#0US1xpmGAqAAmzU_;6LOtxpmGAqAAmzX8|6LOtxpmGAqAAmzX8" id="option6LOtxpmGAqAAmzX8">Label : Label</option>
+<option value="shape|37.0|86.0|80.0|80.0|#0US1xpmGAqAAmzU_;BLOtxpmGAqAAmzYJ|#0US1xpmGAqAAmzU_;BLOtxpmGAqAAmzYJ|BLOtxpmGAqAAmzYJ" id="optionBLOtxpmGAqAAmzYJ">Image : Image</option>
+<option value="shape|429.0|166.0|170.0|33.0|#0US1xpmGAqAAmzU_;1BxtxpmGAqAAmzYa|#0US1xpmGAqAAmzU_;1BxtxpmGAqAAmzYa|1BxtxpmGAqAAmzYa" id="option1BxtxpmGAqAAmzYa">Eliminar Factura : Label</option>
+<option value="shape|48.0|216.0|156.0|23.0|#0US1xpmGAqAAmzU_;oidtxpmGAqAAmzY6|#0US1xpmGAqAAmzU_;oidtxpmGAqAAmzY6|oidtxpmGAqAAmzY6" id="optionoidtxpmGAqAAmzY6">Factura: idDeLaFactura : Label</option>
+<option value="shape|45.0|397.0|921.0|148.0|#0US1xpmGAqAAmzU_;JzwdxpmGAqAAmzZc|#0US1xpmGAqAAmzU_;JzwdxpmGAqAAmzZc|JzwdxpmGAqAAmzZc" id="optionJzwdxpmGAqAAmzZc">Panel : Panel</option>
+<option value="shape|61.0|408.0|289.0|23.0|#0US1xpmGAqAAmzU_;vrIdxpmGAqAAmzZl|#0US1xpmGAqAAmzU_;vrIdxpmGAqAAmzZl|vrIdxpmGAqAAmzZl" id="optionvrIdxpmGAqAAmzZl">Detalles de la eliminación : Label</option>
+<option value="shape|48.0|251.0|159.0|23.0|#0US1xpmGAqAAmzU_;.9MdxpmGAqAAmzaN|#0US1xpmGAqAAmzU_;.9MdxpmGAqAAmzaN|.9MdxpmGAqAAmzaN" id="option.9MdxpmGAqAAmzaN">Motivo de la cancelación : Label</option>
+<option value="shape|48.0|286.0|135.0|30.0|#0US1xpmGAqAAmzU_;5kSdxpmGAqAAmzaf|#0US1xpmGAqAAmzU_;5kSdxpmGAqAAmzaf|5kSdxpmGAqAAmzaf" id="option5kSdxpmGAqAAmzaf">Error al crear : Check Box</option>
+<option value="shape|259.0|333.0|135.0|30.0|#0US1xpmGAqAAmzU_;FXKdxpmGAqAAmzar|#0US1xpmGAqAAmzU_;FXKdxpmGAqAAmzar|FXKdxpmGAqAAmzar" id="optionFXKdxpmGAqAAmzar">Duplicación : Check Box</option>
+<option value="shape|48.0|333.0|199.0|30.0|#0US1xpmGAqAAmzU_;v4qdxpmGAqAAmza2|#0US1xpmGAqAAmzU_;v4qdxpmGAqAAmza2|v4qdxpmGAqAAmza2" id="optionv4qdxpmGAqAAmza2">Cliente cancela factura : Check Box</option>
+<option value="shape|259.0|286.0|214.0|30.0|#0US1xpmGAqAAmzU_;EjqdxpmGAqAAmzbH|#0US1xpmGAqAAmzU_;EjqdxpmGAqAAmzbH|EjqdxpmGAqAAmzbH" id="optionEjqdxpmGAqAAmzbH">Productos descontinuados : Check Box</option>
+<option value="shape|499.0|286.0|100.0|30.0|#0US1xpmGAqAAmzU_;JftdxpmGAqAAmzbq|#0US1xpmGAqAAmzU_;JftdxpmGAqAAmzbq|JftdxpmGAqAAmzbq" id="optionJftdxpmGAqAAmzbq">Otro : Check Box</option>
+<option value="shape|892.0|645.0|100.0|30.0|#0US1xpmGAqAAmzU_;xkvdxpmGAqAAmzcU|#0US1xpmGAqAAmzU_;xkvdxpmGAqAAmzcU|xkvdxpmGAqAAmzcU" id="optionxkvdxpmGAqAAmzcU">Eliminar : Button</option>
+<option value="shape|774.0|645.0|100.0|30.0|#0US1xpmGAqAAmzU_;pmA9xpmGAqAAmzcj|#0US1xpmGAqAAmzU_;pmA9xpmGAqAAmzcj|pmA9xpmGAqAAmzcj" id="optionpmA9xpmGAqAAmzcj">Cancelar : Button</option>
+</select>							</td>
+						</tr>
+					</table>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0" style="display: none;" id="selectShape6ns9xpmGAqAAmzeI">
+						<tr>
+							<td>
+<span class="TableContent">Jump to:</span>								<select class="TableContent" onChange="scrollWin('diagram6ns9xpmGAqAAmzeI', this.value);hideLinkPopup();showSpotLight('diagram6ns9xpmGAqAAmzeI', this.value)">
+<option value="">Please select an element</option>
+<option value="shape|2.0|2.0|1024.0|692.0|#6ns9xpmGAqAAmzeI;6US1xpmGAqAAmzVA|#6ns9xpmGAqAAmzeI;6US1xpmGAqAAmzVA|6US1xpmGAqAAmzVA" id="option6US1xpmGAqAAmzVA">Web Browser : Browser</option>
+<option value="shape|48.0|592.0|657.0|23.0|#6ns9xpmGAqAAmzeI;_u7NxpmGAqAAmzVi|#6ns9xpmGAqAAmzeI;_u7NxpmGAqAAmzVi|_u7NxpmGAqAAmzVi" id="option_u7NxpmGAqAAmzVi">Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra : Label</option>
+<option value="shape|666.0|104.0|300.0|45.0|#6ns9xpmGAqAAmzeI;ULOtxpmGAqAAmzXp|#6ns9xpmGAqAAmzeI;ULOtxpmGAqAAmzXp|ULOtxpmGAqAAmzXp" id="optionULOtxpmGAqAAmzXp">Button Group : Button Group</option>
+<option value="shape|895.0|104.0|97.0|45.0|#6ns9xpmGAqAAmzeI;8LOtxpmGAqAAmzXz|#6ns9xpmGAqAAmzeI;8LOtxpmGAqAAmzXz|8LOtxpmGAqAAmzXz" id="option8LOtxpmGAqAAmzXz">Dropdown : Dropdown</option>
+<option value="shape|132.0|107.0|147.0|39.0|#6ns9xpmGAqAAmzeI;KLOtxpmGAqAAmzX4|#6ns9xpmGAqAAmzeI;KLOtxpmGAqAAmzX4|KLOtxpmGAqAAmzX4" id="optionKLOtxpmGAqAAmzX4">AB-Commerce : Text Field</option>
+<option value="shape|308.0|104.0|328.0|45.0|#6ns9xpmGAqAAmzeI;2LOtxpmGAqAAmzYB|#6ns9xpmGAqAAmzeI;2LOtxpmGAqAAmzYB|2LOtxpmGAqAAmzYB" id="option2LOtxpmGAqAAmzYB">Input Group : Input Group</option>
+<option value="shape|394.0|115.0|100.0|23.0|#6ns9xpmGAqAAmzeI;6LOtxpmGAqAAmzX8|#6ns9xpmGAqAAmzeI;6LOtxpmGAqAAmzX8|6LOtxpmGAqAAmzX8" id="option6LOtxpmGAqAAmzX8">Label : Label</option>
+<option value="shape|37.0|86.0|80.0|80.0|#6ns9xpmGAqAAmzeI;BLOtxpmGAqAAmzYJ|#6ns9xpmGAqAAmzeI;BLOtxpmGAqAAmzYJ|BLOtxpmGAqAAmzYJ" id="optionBLOtxpmGAqAAmzYJ">Image : Image</option>
+<option value="shape|429.0|166.0|170.0|33.0|#6ns9xpmGAqAAmzeI;1BxtxpmGAqAAmzYa|#6ns9xpmGAqAAmzeI;1BxtxpmGAqAAmzYa|1BxtxpmGAqAAmzYa" id="option1BxtxpmGAqAAmzYa">Eliminar Factura : Label</option>
+<option value="shape|48.0|216.0|156.0|23.0|#6ns9xpmGAqAAmzeI;oidtxpmGAqAAmzY6|#6ns9xpmGAqAAmzeI;oidtxpmGAqAAmzY6|oidtxpmGAqAAmzY6" id="optionoidtxpmGAqAAmzY6">Factura: idDeLaFactura : Label</option>
+<option value="shape|45.0|397.0|921.0|148.0|#6ns9xpmGAqAAmzeI;JzwdxpmGAqAAmzZc|#6ns9xpmGAqAAmzeI;JzwdxpmGAqAAmzZc|JzwdxpmGAqAAmzZc" id="optionJzwdxpmGAqAAmzZc">Panel : Panel</option>
+<option value="shape|61.0|408.0|289.0|23.0|#6ns9xpmGAqAAmzeI;vrIdxpmGAqAAmzZl|#6ns9xpmGAqAAmzeI;vrIdxpmGAqAAmzZl|vrIdxpmGAqAAmzZl" id="optionvrIdxpmGAqAAmzZl">Detalles de la eliminación : Label</option>
+<option value="shape|61.0|452.0|412.0|23.0|#6ns9xpmGAqAAmzeI;8089xpmGAqAAmzhf|#6ns9xpmGAqAAmzeI;8089xpmGAqAAmzhf|8089xpmGAqAAmzhf" id="option8089xpmGAqAAmzhf">Label : Label</option>
+<option value="shape|48.0|251.0|159.0|23.0|#6ns9xpmGAqAAmzeI;.9MdxpmGAqAAmzaN|#6ns9xpmGAqAAmzeI;.9MdxpmGAqAAmzaN|.9MdxpmGAqAAmzaN" id="option.9MdxpmGAqAAmzaN">Motivo de la cancelación : Label</option>
+<option value="shape|48.0|286.0|135.0|30.0|#6ns9xpmGAqAAmzeI;5kSdxpmGAqAAmzaf|#6ns9xpmGAqAAmzeI;5kSdxpmGAqAAmzaf|5kSdxpmGAqAAmzaf" id="option5kSdxpmGAqAAmzaf">Error al crear : Check Box</option>
+<option value="shape|259.0|333.0|135.0|30.0|#6ns9xpmGAqAAmzeI;FXKdxpmGAqAAmzar|#6ns9xpmGAqAAmzeI;FXKdxpmGAqAAmzar|FXKdxpmGAqAAmzar" id="optionFXKdxpmGAqAAmzar">Duplicación : Check Box</option>
+<option value="shape|48.0|333.0|199.0|30.0|#6ns9xpmGAqAAmzeI;v4qdxpmGAqAAmza2|#6ns9xpmGAqAAmzeI;v4qdxpmGAqAAmza2|v4qdxpmGAqAAmza2" id="optionv4qdxpmGAqAAmza2">Cliente cancela factura : Check Box</option>
+<option value="shape|259.0|286.0|214.0|30.0|#6ns9xpmGAqAAmzeI;EjqdxpmGAqAAmzbH|#6ns9xpmGAqAAmzeI;EjqdxpmGAqAAmzbH|EjqdxpmGAqAAmzbH" id="optionEjqdxpmGAqAAmzbH">Productos descontinuados : Check Box</option>
+<option value="shape|499.0|286.0|100.0|30.0|#6ns9xpmGAqAAmzeI;JftdxpmGAqAAmzbq|#6ns9xpmGAqAAmzeI;JftdxpmGAqAAmzbq|JftdxpmGAqAAmzbq" id="optionJftdxpmGAqAAmzbq">Otro : Check Box</option>
+<option value="shape|892.0|645.0|100.0|30.0|#6ns9xpmGAqAAmzeI;xkvdxpmGAqAAmzcU|#6ns9xpmGAqAAmzeI;xkvdxpmGAqAAmzcU|xkvdxpmGAqAAmzcU" id="optionxkvdxpmGAqAAmzcU">Eliminar : Button</option>
+<option value="shape|774.0|645.0|100.0|30.0|#6ns9xpmGAqAAmzeI;pmA9xpmGAqAAmzcj|#6ns9xpmGAqAAmzeI;pmA9xpmGAqAAmzcj|pmA9xpmGAqAAmzcj" id="optionpmA9xpmGAqAAmzcj">Cancelar : Button</option>
+</select>							</td>
+						</tr>
+					</table>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0" style="display: none;" id="selectShapeALG9xpmGAqAAmziA">
+						<tr>
+							<td>
+<span class="TableContent">Jump to:</span>								<select class="TableContent" onChange="scrollWin('diagramALG9xpmGAqAAmziA', this.value);hideLinkPopup();showSpotLight('diagramALG9xpmGAqAAmziA', this.value)">
+<option value="">Please select an element</option>
+<option value="shape|2.0|2.0|1024.0|692.0|#ALG9xpmGAqAAmziA;6US1xpmGAqAAmzVA|#ALG9xpmGAqAAmziA;6US1xpmGAqAAmzVA|6US1xpmGAqAAmzVA" id="option6US1xpmGAqAAmzVA">Web Browser : Browser</option>
+<option value="shape|48.0|592.0|657.0|23.0|#ALG9xpmGAqAAmziA;_u7NxpmGAqAAmzVi|#ALG9xpmGAqAAmziA;_u7NxpmGAqAAmzVi|_u7NxpmGAqAAmzVi" id="option_u7NxpmGAqAAmzVi">Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra : Label</option>
+<option value="shape|666.0|104.0|300.0|45.0|#ALG9xpmGAqAAmziA;ULOtxpmGAqAAmzXp|#ALG9xpmGAqAAmziA;ULOtxpmGAqAAmzXp|ULOtxpmGAqAAmzXp" id="optionULOtxpmGAqAAmzXp">Button Group : Button Group</option>
+<option value="shape|895.0|104.0|97.0|45.0|#ALG9xpmGAqAAmziA;8LOtxpmGAqAAmzXz|#ALG9xpmGAqAAmziA;8LOtxpmGAqAAmzXz|8LOtxpmGAqAAmzXz" id="option8LOtxpmGAqAAmzXz">Dropdown : Dropdown</option>
+<option value="shape|132.0|107.0|147.0|39.0|#ALG9xpmGAqAAmziA;KLOtxpmGAqAAmzX4|#ALG9xpmGAqAAmziA;KLOtxpmGAqAAmzX4|KLOtxpmGAqAAmzX4" id="optionKLOtxpmGAqAAmzX4">AB-Commerce : Text Field</option>
+<option value="shape|308.0|104.0|328.0|45.0|#ALG9xpmGAqAAmziA;2LOtxpmGAqAAmzYB|#ALG9xpmGAqAAmziA;2LOtxpmGAqAAmzYB|2LOtxpmGAqAAmzYB" id="option2LOtxpmGAqAAmzYB">Input Group : Input Group</option>
+<option value="shape|394.0|115.0|100.0|23.0|#ALG9xpmGAqAAmziA;6LOtxpmGAqAAmzX8|#ALG9xpmGAqAAmziA;6LOtxpmGAqAAmzX8|6LOtxpmGAqAAmzX8" id="option6LOtxpmGAqAAmzX8">Label : Label</option>
+<option value="shape|37.0|86.0|80.0|80.0|#ALG9xpmGAqAAmziA;BLOtxpmGAqAAmzYJ|#ALG9xpmGAqAAmziA;BLOtxpmGAqAAmzYJ|BLOtxpmGAqAAmzYJ" id="optionBLOtxpmGAqAAmzYJ">Image : Image</option>
+<option value="shape|429.0|166.0|170.0|33.0|#ALG9xpmGAqAAmziA;1BxtxpmGAqAAmzYa|#ALG9xpmGAqAAmziA;1BxtxpmGAqAAmzYa|1BxtxpmGAqAAmzYa" id="option1BxtxpmGAqAAmzYa">Eliminar Factura : Label</option>
+<option value="shape|48.0|216.0|156.0|23.0|#ALG9xpmGAqAAmziA;oidtxpmGAqAAmzY6|#ALG9xpmGAqAAmziA;oidtxpmGAqAAmzY6|oidtxpmGAqAAmzY6" id="optionoidtxpmGAqAAmzY6">Factura: idDeLaFactura : Label</option>
+<option value="shape|45.0|397.0|921.0|148.0|#ALG9xpmGAqAAmziA;JzwdxpmGAqAAmzZc|#ALG9xpmGAqAAmziA;JzwdxpmGAqAAmzZc|JzwdxpmGAqAAmzZc" id="optionJzwdxpmGAqAAmzZc">Panel : Panel</option>
+<option value="shape|61.0|408.0|289.0|23.0|#ALG9xpmGAqAAmziA;vrIdxpmGAqAAmzZl|#ALG9xpmGAqAAmziA;vrIdxpmGAqAAmzZl|vrIdxpmGAqAAmzZl" id="optionvrIdxpmGAqAAmzZl">Detalles de la eliminación : Label</option>
+<option value="shape|61.0|452.0|412.0|23.0|#ALG9xpmGAqAAmziA;8089xpmGAqAAmzhf|#ALG9xpmGAqAAmziA;8089xpmGAqAAmzhf|8089xpmGAqAAmzhf" id="option8089xpmGAqAAmzhf">Label : Label</option>
+<option value="shape|48.0|251.0|159.0|23.0|#ALG9xpmGAqAAmziA;.9MdxpmGAqAAmzaN|#ALG9xpmGAqAAmziA;.9MdxpmGAqAAmzaN|.9MdxpmGAqAAmzaN" id="option.9MdxpmGAqAAmzaN">Motivo de la cancelación : Label</option>
+<option value="shape|48.0|286.0|135.0|30.0|#ALG9xpmGAqAAmziA;5kSdxpmGAqAAmzaf|#ALG9xpmGAqAAmziA;5kSdxpmGAqAAmzaf|5kSdxpmGAqAAmzaf" id="option5kSdxpmGAqAAmzaf">Error al crear : Check Box</option>
+<option value="shape|259.0|333.0|135.0|30.0|#ALG9xpmGAqAAmziA;FXKdxpmGAqAAmzar|#ALG9xpmGAqAAmziA;FXKdxpmGAqAAmzar|FXKdxpmGAqAAmzar" id="optionFXKdxpmGAqAAmzar">Duplicación : Check Box</option>
+<option value="shape|48.0|333.0|199.0|30.0|#ALG9xpmGAqAAmziA;v4qdxpmGAqAAmza2|#ALG9xpmGAqAAmziA;v4qdxpmGAqAAmza2|v4qdxpmGAqAAmza2" id="optionv4qdxpmGAqAAmza2">Cliente cancela factura : Check Box</option>
+<option value="shape|259.0|286.0|214.0|30.0|#ALG9xpmGAqAAmziA;EjqdxpmGAqAAmzbH|#ALG9xpmGAqAAmziA;EjqdxpmGAqAAmzbH|EjqdxpmGAqAAmzbH" id="optionEjqdxpmGAqAAmzbH">Productos descontinuados : Check Box</option>
+<option value="shape|892.0|645.0|100.0|30.0|#ALG9xpmGAqAAmziA;xkvdxpmGAqAAmzcU|#ALG9xpmGAqAAmziA;xkvdxpmGAqAAmzcU|xkvdxpmGAqAAmzcU" id="optionxkvdxpmGAqAAmzcU">Eliminar : Button</option>
+<option value="shape|774.0|645.0|100.0|30.0|#ALG9xpmGAqAAmziA;pmA9xpmGAqAAmzcj|#ALG9xpmGAqAAmziA;pmA9xpmGAqAAmzcj|pmA9xpmGAqAAmzcj" id="optionpmA9xpmGAqAAmzcj">Cancelar : Button</option>
+<option value="shape|279.0|251.0|470.0|228.0|#ALG9xpmGAqAAmziA;VV.9xpmGAqAAmzlO|#ALG9xpmGAqAAmziA;VV.9xpmGAqAAmzlO|VV.9xpmGAqAAmzlO" id="optionVV.9xpmGAqAAmzlO">Panel : Panel</option>
+<option value="shape|536.0|408.0|100.0|30.0|#ALG9xpmGAqAAmziA;qQx9xpmGAqAAmzlX|#ALG9xpmGAqAAmziA;qQx9xpmGAqAAmzlX|qQx9xpmGAqAAmzlX" id="optionqQx9xpmGAqAAmzlX">Aceptar : Button</option>
+<option value="shape|373.0|408.0|100.0|30.0|#ALG9xpmGAqAAmziA;50p9xpmGAqAAmzlg|#ALG9xpmGAqAAmziA;50p9xpmGAqAAmzlg|50p9xpmGAqAAmzlg" id="option50p9xpmGAqAAmzlg">Cancelar : Button</option>
+<option value="shape|344.0|320.0|340.0|30.0|#ALG9xpmGAqAAmziA;qpF9xpmGAqAAmzlx|#ALG9xpmGAqAAmziA;qpF9xpmGAqAAmzlx|qpF9xpmGAqAAmzlx" id="optionqpF9xpmGAqAAmzlx">Seguro que desea eliminar esta factura? : Label</option>
+</select>							</td>
+						</tr>
+					</table>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0" style="display: none;" id="selectShapepg79xpmGAqAAmzmp">
+						<tr>
+							<td>
+<span class="TableContent">Jump to:</span>								<select class="TableContent" onChange="scrollWin('diagrampg79xpmGAqAAmzmp', this.value);hideLinkPopup();showSpotLight('diagrampg79xpmGAqAAmzmp', this.value)">
+<option value="">Please select an element</option>
+<option value="shape|2.0|2.0|1024.0|692.0|#pg79xpmGAqAAmzmp;6US1xpmGAqAAmzVA|#pg79xpmGAqAAmzmp;6US1xpmGAqAAmzVA|6US1xpmGAqAAmzVA" id="option6US1xpmGAqAAmzVA">Web Browser : Browser</option>
+<option value="shape|48.0|592.0|657.0|23.0|#pg79xpmGAqAAmzmp;_u7NxpmGAqAAmzVi|#pg79xpmGAqAAmzmp;_u7NxpmGAqAAmzVi|_u7NxpmGAqAAmzVi" id="option_u7NxpmGAqAAmzVi">Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra : Label</option>
+<option value="shape|666.0|104.0|300.0|45.0|#pg79xpmGAqAAmzmp;ULOtxpmGAqAAmzXp|#pg79xpmGAqAAmzmp;ULOtxpmGAqAAmzXp|ULOtxpmGAqAAmzXp" id="optionULOtxpmGAqAAmzXp">Button Group : Button Group</option>
+<option value="shape|895.0|104.0|97.0|45.0|#pg79xpmGAqAAmzmp;8LOtxpmGAqAAmzXz|#pg79xpmGAqAAmzmp;8LOtxpmGAqAAmzXz|8LOtxpmGAqAAmzXz" id="option8LOtxpmGAqAAmzXz">Dropdown : Dropdown</option>
+<option value="shape|132.0|107.0|147.0|39.0|#pg79xpmGAqAAmzmp;KLOtxpmGAqAAmzX4|#pg79xpmGAqAAmzmp;KLOtxpmGAqAAmzX4|KLOtxpmGAqAAmzX4" id="optionKLOtxpmGAqAAmzX4">AB-Commerce : Text Field</option>
+<option value="shape|308.0|104.0|328.0|45.0|#pg79xpmGAqAAmzmp;2LOtxpmGAqAAmzYB|#pg79xpmGAqAAmzmp;2LOtxpmGAqAAmzYB|2LOtxpmGAqAAmzYB" id="option2LOtxpmGAqAAmzYB">Input Group : Input Group</option>
+<option value="shape|394.0|115.0|100.0|23.0|#pg79xpmGAqAAmzmp;6LOtxpmGAqAAmzX8|#pg79xpmGAqAAmzmp;6LOtxpmGAqAAmzX8|6LOtxpmGAqAAmzX8" id="option6LOtxpmGAqAAmzX8">Label : Label</option>
+<option value="shape|37.0|86.0|80.0|80.0|#pg79xpmGAqAAmzmp;BLOtxpmGAqAAmzYJ|#pg79xpmGAqAAmzmp;BLOtxpmGAqAAmzYJ|BLOtxpmGAqAAmzYJ" id="optionBLOtxpmGAqAAmzYJ">Image : Image</option>
+<option value="shape|429.0|166.0|170.0|33.0|#pg79xpmGAqAAmzmp;1BxtxpmGAqAAmzYa|#pg79xpmGAqAAmzmp;1BxtxpmGAqAAmzYa|1BxtxpmGAqAAmzYa" id="option1BxtxpmGAqAAmzYa">Eliminar Factura : Label</option>
+<option value="shape|48.0|216.0|156.0|23.0|#pg79xpmGAqAAmzmp;oidtxpmGAqAAmzY6|#pg79xpmGAqAAmzmp;oidtxpmGAqAAmzY6|oidtxpmGAqAAmzY6" id="optionoidtxpmGAqAAmzY6">Factura: idDeLaFactura : Label</option>
+<option value="shape|45.0|397.0|921.0|148.0|#pg79xpmGAqAAmzmp;JzwdxpmGAqAAmzZc|#pg79xpmGAqAAmzmp;JzwdxpmGAqAAmzZc|JzwdxpmGAqAAmzZc" id="optionJzwdxpmGAqAAmzZc">Panel : Panel</option>
+<option value="shape|61.0|408.0|289.0|23.0|#pg79xpmGAqAAmzmp;vrIdxpmGAqAAmzZl|#pg79xpmGAqAAmzmp;vrIdxpmGAqAAmzZl|vrIdxpmGAqAAmzZl" id="optionvrIdxpmGAqAAmzZl">Detalles de la eliminación : Label</option>
+<option value="shape|61.0|452.0|412.0|23.0|#pg79xpmGAqAAmzmp;8089xpmGAqAAmzhf|#pg79xpmGAqAAmzmp;8089xpmGAqAAmzhf|8089xpmGAqAAmzhf" id="option8089xpmGAqAAmzhf">Label : Label</option>
+<option value="shape|48.0|251.0|159.0|23.0|#pg79xpmGAqAAmzmp;.9MdxpmGAqAAmzaN|#pg79xpmGAqAAmzmp;.9MdxpmGAqAAmzaN|.9MdxpmGAqAAmzaN" id="option.9MdxpmGAqAAmzaN">Motivo de la cancelación : Label</option>
+<option value="shape|48.0|286.0|135.0|30.0|#pg79xpmGAqAAmzmp;5kSdxpmGAqAAmzaf|#pg79xpmGAqAAmzmp;5kSdxpmGAqAAmzaf|5kSdxpmGAqAAmzaf" id="option5kSdxpmGAqAAmzaf">Error al crear : Check Box</option>
+<option value="shape|259.0|333.0|135.0|30.0|#pg79xpmGAqAAmzmp;FXKdxpmGAqAAmzar|#pg79xpmGAqAAmzmp;FXKdxpmGAqAAmzar|FXKdxpmGAqAAmzar" id="optionFXKdxpmGAqAAmzar">Duplicación : Check Box</option>
+<option value="shape|48.0|333.0|199.0|30.0|#pg79xpmGAqAAmzmp;v4qdxpmGAqAAmza2|#pg79xpmGAqAAmzmp;v4qdxpmGAqAAmza2|v4qdxpmGAqAAmza2" id="optionv4qdxpmGAqAAmza2">Cliente cancela factura : Check Box</option>
+<option value="shape|259.0|286.0|214.0|30.0|#pg79xpmGAqAAmzmp;EjqdxpmGAqAAmzbH|#pg79xpmGAqAAmzmp;EjqdxpmGAqAAmzbH|EjqdxpmGAqAAmzbH" id="optionEjqdxpmGAqAAmzbH">Productos descontinuados : Check Box</option>
+<option value="shape|892.0|645.0|100.0|30.0|#pg79xpmGAqAAmzmp;xkvdxpmGAqAAmzcU|#pg79xpmGAqAAmzmp;xkvdxpmGAqAAmzcU|xkvdxpmGAqAAmzcU" id="optionxkvdxpmGAqAAmzcU">Eliminar : Button</option>
+<option value="shape|774.0|645.0|100.0|30.0|#pg79xpmGAqAAmzmp;pmA9xpmGAqAAmzcj|#pg79xpmGAqAAmzmp;pmA9xpmGAqAAmzcj|pmA9xpmGAqAAmzcj" id="optionpmA9xpmGAqAAmzcj">Cancelar : Button</option>
+<option value="shape|279.0|251.0|470.0|228.0|#pg79xpmGAqAAmzmp;VV.9xpmGAqAAmzlO|#pg79xpmGAqAAmzmp;VV.9xpmGAqAAmzlO|VV.9xpmGAqAAmzlO" id="optionVV.9xpmGAqAAmzlO">Panel : Panel</option>
+<option value="shape|536.0|408.0|100.0|30.0|#pg79xpmGAqAAmzmp;qQx9xpmGAqAAmzlX|#pg79xpmGAqAAmzmp;qQx9xpmGAqAAmzlX|qQx9xpmGAqAAmzlX" id="optionqQx9xpmGAqAAmzlX">Aceptar : Button</option>
+<option value="shape|373.0|408.0|100.0|30.0|#pg79xpmGAqAAmzmp;50p9xpmGAqAAmzlg|#pg79xpmGAqAAmzmp;50p9xpmGAqAAmzlg|50p9xpmGAqAAmzlg" id="option50p9xpmGAqAAmzlg">Cancelar : Button</option>
+<option value="shape|344.0|320.0|340.0|30.0|#pg79xpmGAqAAmzmp;qpF9xpmGAqAAmzlx|#pg79xpmGAqAAmzmp;qpF9xpmGAqAAmzlx|qpF9xpmGAqAAmzlx" id="optionqpF9xpmGAqAAmzlx">Seguro que desea eliminar esta factura? : Label</option>
+</select>							</td>
+						</tr>
+					</table>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0" style="display: none;" id="selectShapekC.DxpmGAqAAmz1n">
+						<tr>
+							<td>
+<span class="TableContent">Jump to:</span>								<select class="TableContent" onChange="scrollWin('diagramkC.DxpmGAqAAmz1n', this.value);hideLinkPopup();showSpotLight('diagramkC.DxpmGAqAAmz1n', this.value)">
+<option value="">Please select an element</option>
+<option value="shape|2.0|2.0|1024.0|692.0|#kC.DxpmGAqAAmz1n;6US1xpmGAqAAmzVA|#kC.DxpmGAqAAmz1n;6US1xpmGAqAAmzVA|6US1xpmGAqAAmzVA" id="option6US1xpmGAqAAmzVA">Web Browser : Browser</option>
+<option value="shape|48.0|592.0|657.0|23.0|#kC.DxpmGAqAAmz1n;_u7NxpmGAqAAmzVi|#kC.DxpmGAqAAmz1n;_u7NxpmGAqAAmzVi|_u7NxpmGAqAAmzVi" id="option_u7NxpmGAqAAmzVi">Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra : Label</option>
+<option value="shape|666.0|104.0|300.0|45.0|#kC.DxpmGAqAAmz1n;ULOtxpmGAqAAmzXp|#kC.DxpmGAqAAmz1n;ULOtxpmGAqAAmzXp|ULOtxpmGAqAAmzXp" id="optionULOtxpmGAqAAmzXp">Button Group : Button Group</option>
+<option value="shape|895.0|104.0|97.0|45.0|#kC.DxpmGAqAAmz1n;8LOtxpmGAqAAmzXz|#kC.DxpmGAqAAmz1n;8LOtxpmGAqAAmzXz|8LOtxpmGAqAAmzXz" id="option8LOtxpmGAqAAmzXz">Dropdown : Dropdown</option>
+<option value="shape|132.0|107.0|147.0|39.0|#kC.DxpmGAqAAmz1n;KLOtxpmGAqAAmzX4|#kC.DxpmGAqAAmz1n;KLOtxpmGAqAAmzX4|KLOtxpmGAqAAmzX4" id="optionKLOtxpmGAqAAmzX4">AB-Commerce : Text Field</option>
+<option value="shape|308.0|104.0|328.0|45.0|#kC.DxpmGAqAAmz1n;2LOtxpmGAqAAmzYB|#kC.DxpmGAqAAmz1n;2LOtxpmGAqAAmzYB|2LOtxpmGAqAAmzYB" id="option2LOtxpmGAqAAmzYB">Input Group : Input Group</option>
+<option value="shape|394.0|115.0|100.0|23.0|#kC.DxpmGAqAAmz1n;6LOtxpmGAqAAmzX8|#kC.DxpmGAqAAmz1n;6LOtxpmGAqAAmzX8|6LOtxpmGAqAAmzX8" id="option6LOtxpmGAqAAmzX8">Label : Label</option>
+<option value="shape|37.0|86.0|80.0|80.0|#kC.DxpmGAqAAmz1n;BLOtxpmGAqAAmzYJ|#kC.DxpmGAqAAmz1n;BLOtxpmGAqAAmzYJ|BLOtxpmGAqAAmzYJ" id="optionBLOtxpmGAqAAmzYJ">Image : Image</option>
+<option value="shape|429.0|166.0|170.0|33.0|#kC.DxpmGAqAAmz1n;1BxtxpmGAqAAmzYa|#kC.DxpmGAqAAmz1n;1BxtxpmGAqAAmzYa|1BxtxpmGAqAAmzYa" id="option1BxtxpmGAqAAmzYa">Eliminar Factura : Label</option>
+<option value="shape|48.0|216.0|156.0|23.0|#kC.DxpmGAqAAmz1n;oidtxpmGAqAAmzY6|#kC.DxpmGAqAAmz1n;oidtxpmGAqAAmzY6|oidtxpmGAqAAmzY6" id="optionoidtxpmGAqAAmzY6">Factura: idDeLaFactura : Label</option>
+<option value="shape|45.0|397.0|921.0|148.0|#kC.DxpmGAqAAmz1n;JzwdxpmGAqAAmzZc|#kC.DxpmGAqAAmz1n;JzwdxpmGAqAAmzZc|JzwdxpmGAqAAmzZc" id="optionJzwdxpmGAqAAmzZc">Panel : Panel</option>
+<option value="shape|61.0|408.0|289.0|23.0|#kC.DxpmGAqAAmz1n;vrIdxpmGAqAAmzZl|#kC.DxpmGAqAAmz1n;vrIdxpmGAqAAmzZl|vrIdxpmGAqAAmzZl" id="optionvrIdxpmGAqAAmzZl">Detalles de la eliminación : Label</option>
+<option value="shape|61.0|452.0|412.0|23.0|#kC.DxpmGAqAAmz1n;8089xpmGAqAAmzhf|#kC.DxpmGAqAAmz1n;8089xpmGAqAAmzhf|8089xpmGAqAAmzhf" id="option8089xpmGAqAAmzhf">Label : Label</option>
+<option value="shape|48.0|251.0|159.0|23.0|#kC.DxpmGAqAAmz1n;.9MdxpmGAqAAmzaN|#kC.DxpmGAqAAmz1n;.9MdxpmGAqAAmzaN|.9MdxpmGAqAAmzaN" id="option.9MdxpmGAqAAmzaN">Motivo de la cancelación : Label</option>
+<option value="shape|48.0|286.0|135.0|30.0|#kC.DxpmGAqAAmz1n;5kSdxpmGAqAAmzaf|#kC.DxpmGAqAAmz1n;5kSdxpmGAqAAmzaf|5kSdxpmGAqAAmzaf" id="option5kSdxpmGAqAAmzaf">Error al crear : Check Box</option>
+<option value="shape|259.0|333.0|135.0|30.0|#kC.DxpmGAqAAmz1n;FXKdxpmGAqAAmzar|#kC.DxpmGAqAAmz1n;FXKdxpmGAqAAmzar|FXKdxpmGAqAAmzar" id="optionFXKdxpmGAqAAmzar">Duplicación : Check Box</option>
+<option value="shape|48.0|333.0|199.0|30.0|#kC.DxpmGAqAAmz1n;v4qdxpmGAqAAmza2|#kC.DxpmGAqAAmz1n;v4qdxpmGAqAAmza2|v4qdxpmGAqAAmza2" id="optionv4qdxpmGAqAAmza2">Cliente cancela factura : Check Box</option>
+<option value="shape|259.0|286.0|214.0|30.0|#kC.DxpmGAqAAmz1n;EjqdxpmGAqAAmzbH|#kC.DxpmGAqAAmz1n;EjqdxpmGAqAAmzbH|EjqdxpmGAqAAmzbH" id="optionEjqdxpmGAqAAmzbH">Productos descontinuados : Check Box</option>
+<option value="shape|499.0|286.0|100.0|30.0|#kC.DxpmGAqAAmz1n;JftdxpmGAqAAmzbq|#kC.DxpmGAqAAmz1n;JftdxpmGAqAAmzbq|JftdxpmGAqAAmzbq" id="optionJftdxpmGAqAAmzbq">Otro : Check Box</option>
+<option value="shape|892.0|645.0|100.0|30.0|#kC.DxpmGAqAAmz1n;xkvdxpmGAqAAmzcU|#kC.DxpmGAqAAmz1n;xkvdxpmGAqAAmzcU|xkvdxpmGAqAAmzcU" id="optionxkvdxpmGAqAAmzcU">Eliminar : Button</option>
+<option value="shape|774.0|645.0|100.0|30.0|#kC.DxpmGAqAAmz1n;pmA9xpmGAqAAmzcj|#kC.DxpmGAqAAmz1n;pmA9xpmGAqAAmzcj|pmA9xpmGAqAAmzcj" id="optionpmA9xpmGAqAAmzcj">Cancelar : Button</option>
+<option value="shape|279.0|251.0|470.0|228.0|#kC.DxpmGAqAAmz1n;_lxDxpmGAqAAmz6o|#kC.DxpmGAqAAmz1n;_lxDxpmGAqAAmz6o|_lxDxpmGAqAAmz6o" id="option_lxDxpmGAqAAmz6o">Panel : Panel</option>
+<option value="shape|344.0|320.0|340.0|30.0|#kC.DxpmGAqAAmz1n;nlxDxpmGAqAAmz6b|#kC.DxpmGAqAAmz1n;nlxDxpmGAqAAmz6b|nlxDxpmGAqAAmz6b" id="optionnlxDxpmGAqAAmz6b">Seguro que desea eliminar esta factura? : Label</option>
+<option value="shape|373.0|408.0|100.0|30.0|#kC.DxpmGAqAAmz1n;PlxDxpmGAqAAmz6g|#kC.DxpmGAqAAmz1n;PlxDxpmGAqAAmz6g|PlxDxpmGAqAAmz6g" id="optionPlxDxpmGAqAAmz6g">Cancelar : Button</option>
+<option value="shape|536.0|408.0|100.0|30.0|#kC.DxpmGAqAAmz1n;flxDxpmGAqAAmz6k|#kC.DxpmGAqAAmz1n;flxDxpmGAqAAmz6k|flxDxpmGAqAAmz6k" id="optionflxDxpmGAqAAmz6k">Aceptar : Button</option>
+</select>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		<span data-value="0US1xpmGAqAAmzU_" style="display: none;" id="defaultState">
+		</span>
+		<span data-value="Web Wireframe - Formulario de cancelaci&#xf3;n de facturas - Muestra un formulario del motivo de cancelaci&#xf3;n de la factura" style="display: none;" id="defaultPageTitleText">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram0US1xpmGAqAAmzU_" src="../images/Formulario_de_cancelacin_de_facturas_Muestra_un_formulario_del_motivo_de_cancelacin_de_la_factura.png" usemap="#diagram0US1xpmGAqAAmzU__map" class="Image" width="1030" height="698"/>
+					<map name="diagram0US1xpmGAqAAmzU__map">
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="774, 645, 874, 675" coords2="774, 645, 874, 675" shape="rect" alt="Cancelar:Button" id="areadiagram0US1xpmGAqAAmzU__map_pmA9xpmGAqAAmzcj" href="#0US1xpmGAqAAmzU_;pmA9xpmGAqAAmzcj" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="892, 645, 992, 675" coords2="892, 645, 992, 675" shape="rect" alt="Eliminar:Button" id="areadiagram0US1xpmGAqAAmzU__map_xkvdxpmGAqAAmzcU" href="#0US1xpmGAqAAmzU_;xkvdxpmGAqAAmzcU" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="499, 286, 599, 316" coords2="499, 286, 599, 316" shape="rect" alt="Otro:Check Box" id="areadiagram0US1xpmGAqAAmzU__map_JftdxpmGAqAAmzbq" href="#0US1xpmGAqAAmzU_;JftdxpmGAqAAmzbq" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="259, 286, 473, 316" coords2="259, 286, 473, 316" shape="rect" alt="Productos descontinuados:Check Box" id="areadiagram0US1xpmGAqAAmzU__map_EjqdxpmGAqAAmzbH" href="#0US1xpmGAqAAmzU_;EjqdxpmGAqAAmzbH" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="48, 333, 247, 363" coords2="48, 333, 247, 363" shape="rect" alt="Cliente cancela factura:Check Box" id="areadiagram0US1xpmGAqAAmzU__map_v4qdxpmGAqAAmza2" href="#0US1xpmGAqAAmzU_;v4qdxpmGAqAAmza2" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="259, 333, 394, 363" coords2="259, 333, 394, 363" shape="rect" alt="Duplicación:Check Box" id="areadiagram0US1xpmGAqAAmzU__map_FXKdxpmGAqAAmzar" href="#0US1xpmGAqAAmzU_;FXKdxpmGAqAAmzar" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="48, 286, 183, 316" coords2="48, 286, 183, 316" shape="rect" alt="Error al crear:Check Box" id="areadiagram0US1xpmGAqAAmzU__map_5kSdxpmGAqAAmzaf" href="#0US1xpmGAqAAmzU_;5kSdxpmGAqAAmzaf" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="48, 251, 207, 274" coords2="48, 251, 207, 274" shape="rect" alt="Motivo de la cancelación:Label" id="areadiagram0US1xpmGAqAAmzU__map_.9MdxpmGAqAAmzaN" href="#0US1xpmGAqAAmzU_;.9MdxpmGAqAAmzaN" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="61, 408, 350, 431" coords2="61, 408, 350, 431" shape="rect" alt="Detalles de la eliminación:Label" id="areadiagram0US1xpmGAqAAmzU__map_vrIdxpmGAqAAmzZl" href="#0US1xpmGAqAAmzU_;vrIdxpmGAqAAmzZl" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="45, 397, 966, 545" coords2="45, 397, 966, 545" shape="rect" alt="Panel:Panel" id="areadiagram0US1xpmGAqAAmzU__map_JzwdxpmGAqAAmzZc" href="#0US1xpmGAqAAmzU_;JzwdxpmGAqAAmzZc" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="48, 216, 204, 239" coords2="48, 216, 204, 239" shape="rect" alt="Factura: idDeLaFactura:Label" id="areadiagram0US1xpmGAqAAmzU__map_oidtxpmGAqAAmzY6" href="#0US1xpmGAqAAmzU_;oidtxpmGAqAAmzY6" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="429, 166, 599, 199" coords2="429, 166, 599, 199" shape="rect" alt="Eliminar Factura:Label" id="areadiagram0US1xpmGAqAAmzU__map_1BxtxpmGAqAAmzYa" href="#0US1xpmGAqAAmzU_;1BxtxpmGAqAAmzYa" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="37, 86, 117, 166" coords2="37, 86, 117, 166" shape="rect" alt="Image:Image" id="areadiagram0US1xpmGAqAAmzU__map_BLOtxpmGAqAAmzYJ" href="#0US1xpmGAqAAmzU_;BLOtxpmGAqAAmzYJ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="394, 115, 494, 138" coords2="394, 115, 494, 138" shape="rect" alt="Label:Label" id="areadiagram0US1xpmGAqAAmzU__map_6LOtxpmGAqAAmzX8" href="#0US1xpmGAqAAmzU_;6LOtxpmGAqAAmzX8" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="308, 104, 636, 149" coords2="308, 104, 636, 149" shape="rect" alt="Input Group:Input Group" id="areadiagram0US1xpmGAqAAmzU__map_2LOtxpmGAqAAmzYB" href="#0US1xpmGAqAAmzU_;2LOtxpmGAqAAmzYB" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="132, 107, 279, 146" coords2="132, 107, 279, 146" shape="rect" alt="AB-Commerce:Text Field" id="areadiagram0US1xpmGAqAAmzU__map_KLOtxpmGAqAAmzX4" href="#0US1xpmGAqAAmzU_;KLOtxpmGAqAAmzX4" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="895, 104, 992, 149" coords2="895, 104, 992, 149" shape="rect" alt="Dropdown:Dropdown" id="areadiagram0US1xpmGAqAAmzU__map_8LOtxpmGAqAAmzXz" href="#0US1xpmGAqAAmzU_;8LOtxpmGAqAAmzXz" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="666, 104, 966, 149" coords2="666, 104, 966, 149" shape="rect" alt="Button Group:Button Group" id="areadiagram0US1xpmGAqAAmzU__map_ULOtxpmGAqAAmzXp" href="#0US1xpmGAqAAmzU_;ULOtxpmGAqAAmzXp" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="48, 592, 705, 615" coords2="48, 592, 705, 615" shape="rect" alt="Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra:Label" id="areadiagram0US1xpmGAqAAmzU__map__u7NxpmGAqAAmzVi" href="#0US1xpmGAqAAmzU_;_u7NxpmGAqAAmzVi" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram0US1xpmGAqAAmzU_" coords="2, 2, 1026, 694" coords2="2, 2, 1026, 694" shape="rect" alt="Web Browser:Browser" id="areadiagram0US1xpmGAqAAmzU__map_6US1xpmGAqAAmzVA" href="#0US1xpmGAqAAmzU_;6US1xpmGAqAAmzVA" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+					<img id="diagram6ns9xpmGAqAAmzeI" src="../images/Formulario_de_cancelacin_de_facturas_administrador_Llena_el_formulario_y_da_click_en_confirmar.png" usemap="#diagram6ns9xpmGAqAAmzeI_map" class="Image" width="1030" height="698" style="display: none;"/>
+					<map name="diagram6ns9xpmGAqAAmzeI_map">
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="774, 645, 874, 675" coords2="774, 645, 874, 675" shape="rect" alt="Cancelar:Button" id="areadiagram6ns9xpmGAqAAmzeI_map_pmA9xpmGAqAAmzcj" href="#6ns9xpmGAqAAmzeI;pmA9xpmGAqAAmzcj" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="892, 645, 992, 675" coords2="892, 645, 992, 675" shape="rect" alt="Eliminar:Button" id="areadiagram6ns9xpmGAqAAmzeI_map_xkvdxpmGAqAAmzcU" href="#6ns9xpmGAqAAmzeI;xkvdxpmGAqAAmzcU" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="499, 286, 599, 316" coords2="499, 286, 599, 316" shape="rect" alt="Otro:Check Box" id="areadiagram6ns9xpmGAqAAmzeI_map_JftdxpmGAqAAmzbq" href="#6ns9xpmGAqAAmzeI;JftdxpmGAqAAmzbq" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="259, 286, 473, 316" coords2="259, 286, 473, 316" shape="rect" alt="Productos descontinuados:Check Box" id="areadiagram6ns9xpmGAqAAmzeI_map_EjqdxpmGAqAAmzbH" href="#6ns9xpmGAqAAmzeI;EjqdxpmGAqAAmzbH" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="48, 333, 247, 363" coords2="48, 333, 247, 363" shape="rect" alt="Cliente cancela factura:Check Box" id="areadiagram6ns9xpmGAqAAmzeI_map_v4qdxpmGAqAAmza2" href="#6ns9xpmGAqAAmzeI;v4qdxpmGAqAAmza2" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="259, 333, 394, 363" coords2="259, 333, 394, 363" shape="rect" alt="Duplicación:Check Box" id="areadiagram6ns9xpmGAqAAmzeI_map_FXKdxpmGAqAAmzar" href="#6ns9xpmGAqAAmzeI;FXKdxpmGAqAAmzar" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="48, 286, 183, 316" coords2="48, 286, 183, 316" shape="rect" alt="Error al crear:Check Box" id="areadiagram6ns9xpmGAqAAmzeI_map_5kSdxpmGAqAAmzaf" href="#6ns9xpmGAqAAmzeI;5kSdxpmGAqAAmzaf" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="48, 251, 207, 274" coords2="48, 251, 207, 274" shape="rect" alt="Motivo de la cancelación:Label" id="areadiagram6ns9xpmGAqAAmzeI_map_.9MdxpmGAqAAmzaN" href="#6ns9xpmGAqAAmzeI;.9MdxpmGAqAAmzaN" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="61, 452, 473, 475" coords2="61, 452, 473, 475" shape="rect" alt="Label:Label" id="areadiagram6ns9xpmGAqAAmzeI_map_8089xpmGAqAAmzhf" href="#6ns9xpmGAqAAmzeI;8089xpmGAqAAmzhf" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="61, 408, 350, 431" coords2="61, 408, 350, 431" shape="rect" alt="Detalles de la eliminación:Label" id="areadiagram6ns9xpmGAqAAmzeI_map_vrIdxpmGAqAAmzZl" href="#6ns9xpmGAqAAmzeI;vrIdxpmGAqAAmzZl" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="45, 397, 966, 545" coords2="45, 397, 966, 545" shape="rect" alt="Panel:Panel" id="areadiagram6ns9xpmGAqAAmzeI_map_JzwdxpmGAqAAmzZc" href="#6ns9xpmGAqAAmzeI;JzwdxpmGAqAAmzZc" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="48, 216, 204, 239" coords2="48, 216, 204, 239" shape="rect" alt="Factura: idDeLaFactura:Label" id="areadiagram6ns9xpmGAqAAmzeI_map_oidtxpmGAqAAmzY6" href="#6ns9xpmGAqAAmzeI;oidtxpmGAqAAmzY6" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="429, 166, 599, 199" coords2="429, 166, 599, 199" shape="rect" alt="Eliminar Factura:Label" id="areadiagram6ns9xpmGAqAAmzeI_map_1BxtxpmGAqAAmzYa" href="#6ns9xpmGAqAAmzeI;1BxtxpmGAqAAmzYa" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="37, 86, 117, 166" coords2="37, 86, 117, 166" shape="rect" alt="Image:Image" id="areadiagram6ns9xpmGAqAAmzeI_map_BLOtxpmGAqAAmzYJ" href="#6ns9xpmGAqAAmzeI;BLOtxpmGAqAAmzYJ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="394, 115, 494, 138" coords2="394, 115, 494, 138" shape="rect" alt="Label:Label" id="areadiagram6ns9xpmGAqAAmzeI_map_6LOtxpmGAqAAmzX8" href="#6ns9xpmGAqAAmzeI;6LOtxpmGAqAAmzX8" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="308, 104, 636, 149" coords2="308, 104, 636, 149" shape="rect" alt="Input Group:Input Group" id="areadiagram6ns9xpmGAqAAmzeI_map_2LOtxpmGAqAAmzYB" href="#6ns9xpmGAqAAmzeI;2LOtxpmGAqAAmzYB" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="132, 107, 279, 146" coords2="132, 107, 279, 146" shape="rect" alt="AB-Commerce:Text Field" id="areadiagram6ns9xpmGAqAAmzeI_map_KLOtxpmGAqAAmzX4" href="#6ns9xpmGAqAAmzeI;KLOtxpmGAqAAmzX4" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="895, 104, 992, 149" coords2="895, 104, 992, 149" shape="rect" alt="Dropdown:Dropdown" id="areadiagram6ns9xpmGAqAAmzeI_map_8LOtxpmGAqAAmzXz" href="#6ns9xpmGAqAAmzeI;8LOtxpmGAqAAmzXz" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="666, 104, 966, 149" coords2="666, 104, 966, 149" shape="rect" alt="Button Group:Button Group" id="areadiagram6ns9xpmGAqAAmzeI_map_ULOtxpmGAqAAmzXp" href="#6ns9xpmGAqAAmzeI;ULOtxpmGAqAAmzXp" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="48, 592, 705, 615" coords2="48, 592, 705, 615" shape="rect" alt="Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra:Label" id="areadiagram6ns9xpmGAqAAmzeI_map__u7NxpmGAqAAmzVi" href="#6ns9xpmGAqAAmzeI;_u7NxpmGAqAAmzVi" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram6ns9xpmGAqAAmzeI" coords="2, 2, 1026, 694" coords2="2, 2, 1026, 694" shape="rect" alt="Web Browser:Browser" id="areadiagram6ns9xpmGAqAAmzeI_map_6US1xpmGAqAAmzVA" href="#6ns9xpmGAqAAmzeI;6US1xpmGAqAAmzVA" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+					<img id="diagramALG9xpmGAqAAmziA" src="../images/Formulario_de_cancelacin_de_facturas_Muestra_un_mensaje_de_advertencia.png" usemap="#diagramALG9xpmGAqAAmziA_map" class="Image" width="1030" height="698" style="display: none;"/>
+					<map name="diagramALG9xpmGAqAAmziA_map">
+<area imageId="diagramALG9xpmGAqAAmziA" coords="344, 320, 684, 350" coords2="344, 320, 684, 350" shape="rect" alt="Seguro que desea eliminar esta factura?:Label" id="areadiagramALG9xpmGAqAAmziA_map_qpF9xpmGAqAAmzlx" href="#ALG9xpmGAqAAmziA;qpF9xpmGAqAAmzlx" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="373, 408, 473, 438" coords2="373, 408, 473, 438" shape="rect" alt="Cancelar:Button" id="areadiagramALG9xpmGAqAAmziA_map_50p9xpmGAqAAmzlg" href="#ALG9xpmGAqAAmziA;50p9xpmGAqAAmzlg" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="536, 408, 636, 438" coords2="536, 408, 636, 438" shape="rect" alt="Aceptar:Button" id="areadiagramALG9xpmGAqAAmziA_map_qQx9xpmGAqAAmzlX" href="#ALG9xpmGAqAAmziA;qQx9xpmGAqAAmzlX" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="279, 251, 749, 479" coords2="279, 251, 749, 479" shape="rect" alt="Panel:Panel" id="areadiagramALG9xpmGAqAAmziA_map_VV.9xpmGAqAAmzlO" href="#ALG9xpmGAqAAmziA;VV.9xpmGAqAAmzlO" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="774, 645, 874, 675" coords2="774, 645, 874, 675" shape="rect" alt="Cancelar:Button" id="areadiagramALG9xpmGAqAAmziA_map_pmA9xpmGAqAAmzcj" href="#ALG9xpmGAqAAmziA;pmA9xpmGAqAAmzcj" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="892, 645, 992, 675" coords2="892, 645, 992, 675" shape="rect" alt="Eliminar:Button" id="areadiagramALG9xpmGAqAAmziA_map_xkvdxpmGAqAAmzcU" href="#ALG9xpmGAqAAmziA;xkvdxpmGAqAAmzcU" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="259, 286, 473, 316" coords2="259, 286, 473, 316" shape="rect" alt="Productos descontinuados:Check Box" id="areadiagramALG9xpmGAqAAmziA_map_EjqdxpmGAqAAmzbH" href="#ALG9xpmGAqAAmziA;EjqdxpmGAqAAmzbH" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="48, 333, 247, 363" coords2="48, 333, 247, 363" shape="rect" alt="Cliente cancela factura:Check Box" id="areadiagramALG9xpmGAqAAmziA_map_v4qdxpmGAqAAmza2" href="#ALG9xpmGAqAAmziA;v4qdxpmGAqAAmza2" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="259, 333, 394, 363" coords2="259, 333, 394, 363" shape="rect" alt="Duplicación:Check Box" id="areadiagramALG9xpmGAqAAmziA_map_FXKdxpmGAqAAmzar" href="#ALG9xpmGAqAAmziA;FXKdxpmGAqAAmzar" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="48, 286, 183, 316" coords2="48, 286, 183, 316" shape="rect" alt="Error al crear:Check Box" id="areadiagramALG9xpmGAqAAmziA_map_5kSdxpmGAqAAmzaf" href="#ALG9xpmGAqAAmziA;5kSdxpmGAqAAmzaf" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="48, 251, 207, 274" coords2="48, 251, 207, 274" shape="rect" alt="Motivo de la cancelación:Label" id="areadiagramALG9xpmGAqAAmziA_map_.9MdxpmGAqAAmzaN" href="#ALG9xpmGAqAAmziA;.9MdxpmGAqAAmzaN" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="61, 452, 473, 475" coords2="61, 452, 473, 475" shape="rect" alt="Label:Label" id="areadiagramALG9xpmGAqAAmziA_map_8089xpmGAqAAmzhf" href="#ALG9xpmGAqAAmziA;8089xpmGAqAAmzhf" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="61, 408, 350, 431" coords2="61, 408, 350, 431" shape="rect" alt="Detalles de la eliminación:Label" id="areadiagramALG9xpmGAqAAmziA_map_vrIdxpmGAqAAmzZl" href="#ALG9xpmGAqAAmziA;vrIdxpmGAqAAmzZl" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="45, 397, 966, 545" coords2="45, 397, 966, 545" shape="rect" alt="Panel:Panel" id="areadiagramALG9xpmGAqAAmziA_map_JzwdxpmGAqAAmzZc" href="#ALG9xpmGAqAAmziA;JzwdxpmGAqAAmzZc" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="48, 216, 204, 239" coords2="48, 216, 204, 239" shape="rect" alt="Factura: idDeLaFactura:Label" id="areadiagramALG9xpmGAqAAmziA_map_oidtxpmGAqAAmzY6" href="#ALG9xpmGAqAAmziA;oidtxpmGAqAAmzY6" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="429, 166, 599, 199" coords2="429, 166, 599, 199" shape="rect" alt="Eliminar Factura:Label" id="areadiagramALG9xpmGAqAAmziA_map_1BxtxpmGAqAAmzYa" href="#ALG9xpmGAqAAmziA;1BxtxpmGAqAAmzYa" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="37, 86, 117, 166" coords2="37, 86, 117, 166" shape="rect" alt="Image:Image" id="areadiagramALG9xpmGAqAAmziA_map_BLOtxpmGAqAAmzYJ" href="#ALG9xpmGAqAAmziA;BLOtxpmGAqAAmzYJ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="394, 115, 494, 138" coords2="394, 115, 494, 138" shape="rect" alt="Label:Label" id="areadiagramALG9xpmGAqAAmziA_map_6LOtxpmGAqAAmzX8" href="#ALG9xpmGAqAAmziA;6LOtxpmGAqAAmzX8" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="308, 104, 636, 149" coords2="308, 104, 636, 149" shape="rect" alt="Input Group:Input Group" id="areadiagramALG9xpmGAqAAmziA_map_2LOtxpmGAqAAmzYB" href="#ALG9xpmGAqAAmziA;2LOtxpmGAqAAmzYB" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="132, 107, 279, 146" coords2="132, 107, 279, 146" shape="rect" alt="AB-Commerce:Text Field" id="areadiagramALG9xpmGAqAAmziA_map_KLOtxpmGAqAAmzX4" href="#ALG9xpmGAqAAmziA;KLOtxpmGAqAAmzX4" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="895, 104, 992, 149" coords2="895, 104, 992, 149" shape="rect" alt="Dropdown:Dropdown" id="areadiagramALG9xpmGAqAAmziA_map_8LOtxpmGAqAAmzXz" href="#ALG9xpmGAqAAmziA;8LOtxpmGAqAAmzXz" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="666, 104, 966, 149" coords2="666, 104, 966, 149" shape="rect" alt="Button Group:Button Group" id="areadiagramALG9xpmGAqAAmziA_map_ULOtxpmGAqAAmzXp" href="#ALG9xpmGAqAAmziA;ULOtxpmGAqAAmzXp" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="48, 592, 705, 615" coords2="48, 592, 705, 615" shape="rect" alt="Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra:Label" id="areadiagramALG9xpmGAqAAmziA_map__u7NxpmGAqAAmzVi" href="#ALG9xpmGAqAAmziA;_u7NxpmGAqAAmzVi" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramALG9xpmGAqAAmziA" coords="2, 2, 1026, 694" coords2="2, 2, 1026, 694" shape="rect" alt="Web Browser:Browser" id="areadiagramALG9xpmGAqAAmziA_map_6US1xpmGAqAAmzVA" href="#ALG9xpmGAqAAmziA;6US1xpmGAqAAmzVA" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+					<img id="diagrampg79xpmGAqAAmzmp" src="../images/Formulario_de_cancelacin_de_facturas_administrador_Da_click_en_aceptar.png" usemap="#diagrampg79xpmGAqAAmzmp_map" class="Image" width="1030" height="698" style="display: none;"/>
+					<map name="diagrampg79xpmGAqAAmzmp_map">
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="344, 320, 684, 350" coords2="344, 320, 684, 350" shape="rect" alt="Seguro que desea eliminar esta factura?:Label" id="areadiagrampg79xpmGAqAAmzmp_map_qpF9xpmGAqAAmzlx" href="#pg79xpmGAqAAmzmp;qpF9xpmGAqAAmzlx" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="373, 408, 473, 438" coords2="373, 408, 473, 438" shape="rect" alt="Cancelar:Button" id="areadiagrampg79xpmGAqAAmzmp_map_50p9xpmGAqAAmzlg" href="#pg79xpmGAqAAmzmp;50p9xpmGAqAAmzlg" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="536, 408, 636, 438" coords2="536, 408, 636, 438" shape="rect" alt="Aceptar:Button" id="areadiagrampg79xpmGAqAAmzmp_map_qQx9xpmGAqAAmzlX" href="#pg79xpmGAqAAmzmp;qQx9xpmGAqAAmzlX" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="279, 251, 749, 479" coords2="279, 251, 749, 479" shape="rect" alt="Panel:Panel" id="areadiagrampg79xpmGAqAAmzmp_map_VV.9xpmGAqAAmzlO" href="#pg79xpmGAqAAmzmp;VV.9xpmGAqAAmzlO" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="774, 645, 874, 675" coords2="774, 645, 874, 675" shape="rect" alt="Cancelar:Button" id="areadiagrampg79xpmGAqAAmzmp_map_pmA9xpmGAqAAmzcj" href="#pg79xpmGAqAAmzmp;pmA9xpmGAqAAmzcj" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="892, 645, 992, 675" coords2="892, 645, 992, 675" shape="rect" alt="Eliminar:Button" id="areadiagrampg79xpmGAqAAmzmp_map_xkvdxpmGAqAAmzcU" href="#pg79xpmGAqAAmzmp;xkvdxpmGAqAAmzcU" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="259, 286, 473, 316" coords2="259, 286, 473, 316" shape="rect" alt="Productos descontinuados:Check Box" id="areadiagrampg79xpmGAqAAmzmp_map_EjqdxpmGAqAAmzbH" href="#pg79xpmGAqAAmzmp;EjqdxpmGAqAAmzbH" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="48, 333, 247, 363" coords2="48, 333, 247, 363" shape="rect" alt="Cliente cancela factura:Check Box" id="areadiagrampg79xpmGAqAAmzmp_map_v4qdxpmGAqAAmza2" href="#pg79xpmGAqAAmzmp;v4qdxpmGAqAAmza2" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="259, 333, 394, 363" coords2="259, 333, 394, 363" shape="rect" alt="Duplicación:Check Box" id="areadiagrampg79xpmGAqAAmzmp_map_FXKdxpmGAqAAmzar" href="#pg79xpmGAqAAmzmp;FXKdxpmGAqAAmzar" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="48, 286, 183, 316" coords2="48, 286, 183, 316" shape="rect" alt="Error al crear:Check Box" id="areadiagrampg79xpmGAqAAmzmp_map_5kSdxpmGAqAAmzaf" href="#pg79xpmGAqAAmzmp;5kSdxpmGAqAAmzaf" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="48, 251, 207, 274" coords2="48, 251, 207, 274" shape="rect" alt="Motivo de la cancelación:Label" id="areadiagrampg79xpmGAqAAmzmp_map_.9MdxpmGAqAAmzaN" href="#pg79xpmGAqAAmzmp;.9MdxpmGAqAAmzaN" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="61, 452, 473, 475" coords2="61, 452, 473, 475" shape="rect" alt="Label:Label" id="areadiagrampg79xpmGAqAAmzmp_map_8089xpmGAqAAmzhf" href="#pg79xpmGAqAAmzmp;8089xpmGAqAAmzhf" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="61, 408, 350, 431" coords2="61, 408, 350, 431" shape="rect" alt="Detalles de la eliminación:Label" id="areadiagrampg79xpmGAqAAmzmp_map_vrIdxpmGAqAAmzZl" href="#pg79xpmGAqAAmzmp;vrIdxpmGAqAAmzZl" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="45, 397, 966, 545" coords2="45, 397, 966, 545" shape="rect" alt="Panel:Panel" id="areadiagrampg79xpmGAqAAmzmp_map_JzwdxpmGAqAAmzZc" href="#pg79xpmGAqAAmzmp;JzwdxpmGAqAAmzZc" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="48, 216, 204, 239" coords2="48, 216, 204, 239" shape="rect" alt="Factura: idDeLaFactura:Label" id="areadiagrampg79xpmGAqAAmzmp_map_oidtxpmGAqAAmzY6" href="#pg79xpmGAqAAmzmp;oidtxpmGAqAAmzY6" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="429, 166, 599, 199" coords2="429, 166, 599, 199" shape="rect" alt="Eliminar Factura:Label" id="areadiagrampg79xpmGAqAAmzmp_map_1BxtxpmGAqAAmzYa" href="#pg79xpmGAqAAmzmp;1BxtxpmGAqAAmzYa" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="37, 86, 117, 166" coords2="37, 86, 117, 166" shape="rect" alt="Image:Image" id="areadiagrampg79xpmGAqAAmzmp_map_BLOtxpmGAqAAmzYJ" href="#pg79xpmGAqAAmzmp;BLOtxpmGAqAAmzYJ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="394, 115, 494, 138" coords2="394, 115, 494, 138" shape="rect" alt="Label:Label" id="areadiagrampg79xpmGAqAAmzmp_map_6LOtxpmGAqAAmzX8" href="#pg79xpmGAqAAmzmp;6LOtxpmGAqAAmzX8" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="308, 104, 636, 149" coords2="308, 104, 636, 149" shape="rect" alt="Input Group:Input Group" id="areadiagrampg79xpmGAqAAmzmp_map_2LOtxpmGAqAAmzYB" href="#pg79xpmGAqAAmzmp;2LOtxpmGAqAAmzYB" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="132, 107, 279, 146" coords2="132, 107, 279, 146" shape="rect" alt="AB-Commerce:Text Field" id="areadiagrampg79xpmGAqAAmzmp_map_KLOtxpmGAqAAmzX4" href="#pg79xpmGAqAAmzmp;KLOtxpmGAqAAmzX4" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="895, 104, 992, 149" coords2="895, 104, 992, 149" shape="rect" alt="Dropdown:Dropdown" id="areadiagrampg79xpmGAqAAmzmp_map_8LOtxpmGAqAAmzXz" href="#pg79xpmGAqAAmzmp;8LOtxpmGAqAAmzXz" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="666, 104, 966, 149" coords2="666, 104, 966, 149" shape="rect" alt="Button Group:Button Group" id="areadiagrampg79xpmGAqAAmzmp_map_ULOtxpmGAqAAmzXp" href="#pg79xpmGAqAAmzmp;ULOtxpmGAqAAmzXp" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="48, 592, 705, 615" coords2="48, 592, 705, 615" shape="rect" alt="Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra:Label" id="areadiagrampg79xpmGAqAAmzmp_map__u7NxpmGAqAAmzVi" href="#pg79xpmGAqAAmzmp;_u7NxpmGAqAAmzVi" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagrampg79xpmGAqAAmzmp" coords="2, 2, 1026, 694" coords2="2, 2, 1026, 694" shape="rect" alt="Web Browser:Browser" id="areadiagrampg79xpmGAqAAmzmp_map_6US1xpmGAqAAmzVA" href="#pg79xpmGAqAAmzmp;6US1xpmGAqAAmzVA" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+					<img id="diagramkC.DxpmGAqAAmz1n" src="../images/Formulario_de_cancelacin_de_facturas_administrador_Da_click_en_cancelar.png" usemap="#diagramkC.DxpmGAqAAmz1n_map" class="Image" width="1030" height="698" style="display: none;"/>
+					<map name="diagramkC.DxpmGAqAAmz1n_map">
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="536, 408, 636, 438" coords2="536, 408, 636, 438" shape="rect" alt="Aceptar:Button" id="areadiagramkC.DxpmGAqAAmz1n_map_flxDxpmGAqAAmz6k" href="#kC.DxpmGAqAAmz1n;flxDxpmGAqAAmz6k" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="373, 408, 473, 438" coords2="373, 408, 473, 438" shape="rect" alt="Cancelar:Button" id="areadiagramkC.DxpmGAqAAmz1n_map_PlxDxpmGAqAAmz6g" href="#kC.DxpmGAqAAmz1n;PlxDxpmGAqAAmz6g" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="344, 320, 684, 350" coords2="344, 320, 684, 350" shape="rect" alt="Seguro que desea eliminar esta factura?:Label" id="areadiagramkC.DxpmGAqAAmz1n_map_nlxDxpmGAqAAmz6b" href="#kC.DxpmGAqAAmz1n;nlxDxpmGAqAAmz6b" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="279, 251, 749, 479" coords2="279, 251, 749, 479" shape="rect" alt="Panel:Panel" id="areadiagramkC.DxpmGAqAAmz1n_map__lxDxpmGAqAAmz6o" href="#kC.DxpmGAqAAmz1n;_lxDxpmGAqAAmz6o" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="774, 645, 874, 675" coords2="774, 645, 874, 675" shape="rect" alt="Cancelar:Button" id="areadiagramkC.DxpmGAqAAmz1n_map_pmA9xpmGAqAAmzcj" href="#kC.DxpmGAqAAmz1n;pmA9xpmGAqAAmzcj" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="892, 645, 992, 675" coords2="892, 645, 992, 675" shape="rect" alt="Eliminar:Button" id="areadiagramkC.DxpmGAqAAmz1n_map_xkvdxpmGAqAAmzcU" href="#kC.DxpmGAqAAmz1n;xkvdxpmGAqAAmzcU" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="499, 286, 599, 316" coords2="499, 286, 599, 316" shape="rect" alt="Otro:Check Box" id="areadiagramkC.DxpmGAqAAmz1n_map_JftdxpmGAqAAmzbq" href="#kC.DxpmGAqAAmz1n;JftdxpmGAqAAmzbq" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="259, 286, 473, 316" coords2="259, 286, 473, 316" shape="rect" alt="Productos descontinuados:Check Box" id="areadiagramkC.DxpmGAqAAmz1n_map_EjqdxpmGAqAAmzbH" href="#kC.DxpmGAqAAmz1n;EjqdxpmGAqAAmzbH" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="48, 333, 247, 363" coords2="48, 333, 247, 363" shape="rect" alt="Cliente cancela factura:Check Box" id="areadiagramkC.DxpmGAqAAmz1n_map_v4qdxpmGAqAAmza2" href="#kC.DxpmGAqAAmz1n;v4qdxpmGAqAAmza2" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="259, 333, 394, 363" coords2="259, 333, 394, 363" shape="rect" alt="Duplicación:Check Box" id="areadiagramkC.DxpmGAqAAmz1n_map_FXKdxpmGAqAAmzar" href="#kC.DxpmGAqAAmz1n;FXKdxpmGAqAAmzar" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="48, 286, 183, 316" coords2="48, 286, 183, 316" shape="rect" alt="Error al crear:Check Box" id="areadiagramkC.DxpmGAqAAmz1n_map_5kSdxpmGAqAAmzaf" href="#kC.DxpmGAqAAmz1n;5kSdxpmGAqAAmzaf" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="48, 251, 207, 274" coords2="48, 251, 207, 274" shape="rect" alt="Motivo de la cancelación:Label" id="areadiagramkC.DxpmGAqAAmz1n_map_.9MdxpmGAqAAmzaN" href="#kC.DxpmGAqAAmz1n;.9MdxpmGAqAAmzaN" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="61, 452, 473, 475" coords2="61, 452, 473, 475" shape="rect" alt="Label:Label" id="areadiagramkC.DxpmGAqAAmz1n_map_8089xpmGAqAAmzhf" href="#kC.DxpmGAqAAmz1n;8089xpmGAqAAmzhf" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="61, 408, 350, 431" coords2="61, 408, 350, 431" shape="rect" alt="Detalles de la eliminación:Label" id="areadiagramkC.DxpmGAqAAmz1n_map_vrIdxpmGAqAAmzZl" href="#kC.DxpmGAqAAmz1n;vrIdxpmGAqAAmzZl" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="45, 397, 966, 545" coords2="45, 397, 966, 545" shape="rect" alt="Panel:Panel" id="areadiagramkC.DxpmGAqAAmz1n_map_JzwdxpmGAqAAmzZc" href="#kC.DxpmGAqAAmz1n;JzwdxpmGAqAAmzZc" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="48, 216, 204, 239" coords2="48, 216, 204, 239" shape="rect" alt="Factura: idDeLaFactura:Label" id="areadiagramkC.DxpmGAqAAmz1n_map_oidtxpmGAqAAmzY6" href="#kC.DxpmGAqAAmz1n;oidtxpmGAqAAmzY6" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="429, 166, 599, 199" coords2="429, 166, 599, 199" shape="rect" alt="Eliminar Factura:Label" id="areadiagramkC.DxpmGAqAAmz1n_map_1BxtxpmGAqAAmzYa" href="#kC.DxpmGAqAAmz1n;1BxtxpmGAqAAmzYa" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="37, 86, 117, 166" coords2="37, 86, 117, 166" shape="rect" alt="Image:Image" id="areadiagramkC.DxpmGAqAAmz1n_map_BLOtxpmGAqAAmzYJ" href="#kC.DxpmGAqAAmz1n;BLOtxpmGAqAAmzYJ" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="394, 115, 494, 138" coords2="394, 115, 494, 138" shape="rect" alt="Label:Label" id="areadiagramkC.DxpmGAqAAmz1n_map_6LOtxpmGAqAAmzX8" href="#kC.DxpmGAqAAmz1n;6LOtxpmGAqAAmzX8" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="308, 104, 636, 149" coords2="308, 104, 636, 149" shape="rect" alt="Input Group:Input Group" id="areadiagramkC.DxpmGAqAAmz1n_map_2LOtxpmGAqAAmzYB" href="#kC.DxpmGAqAAmz1n;2LOtxpmGAqAAmzYB" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="132, 107, 279, 146" coords2="132, 107, 279, 146" shape="rect" alt="AB-Commerce:Text Field" id="areadiagramkC.DxpmGAqAAmz1n_map_KLOtxpmGAqAAmzX4" href="#kC.DxpmGAqAAmz1n;KLOtxpmGAqAAmzX4" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="895, 104, 992, 149" coords2="895, 104, 992, 149" shape="rect" alt="Dropdown:Dropdown" id="areadiagramkC.DxpmGAqAAmz1n_map_8LOtxpmGAqAAmzXz" href="#kC.DxpmGAqAAmz1n;8LOtxpmGAqAAmzXz" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="666, 104, 966, 149" coords2="666, 104, 966, 149" shape="rect" alt="Button Group:Button Group" id="areadiagramkC.DxpmGAqAAmz1n_map_ULOtxpmGAqAAmzXp" href="#kC.DxpmGAqAAmz1n;ULOtxpmGAqAAmzXp" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="48, 592, 705, 615" coords2="48, 592, 705, 615" shape="rect" alt="Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra:Label" id="areadiagramkC.DxpmGAqAAmz1n_map__u7NxpmGAqAAmzVi" href="#kC.DxpmGAqAAmz1n;_u7NxpmGAqAAmzVi" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagramkC.DxpmGAqAAmz1n" coords="2, 2, 1026, 694" coords2="2, 2, 1026, 694" shape="rect" alt="Web Browser:Browser" id="areadiagramkC.DxpmGAqAAmz1n_map_6US1xpmGAqAAmzVA" href="#kC.DxpmGAqAAmz1n;6US1xpmGAqAAmzVA" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0" id="elements0US1xpmGAqAAmzU_">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Display Text</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Browser.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Browser.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Web Browser : Browser</span>				</span>
+<a name="0US1xpmGAqAAmzU_;6US1xpmGAqAAmzVA"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra : Label</span>				</span>
+<a name="0US1xpmGAqAAmzU_;_u7NxpmGAqAAmzVi"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ButtonGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ButtonGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Button Group : Button Group</span>				</span>
+<a name="0US1xpmGAqAAmzU_;ULOtxpmGAqAAmzXp"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Dropdown.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Dropdown.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Dropdown : Dropdown</span>				</span>
+<a name="0US1xpmGAqAAmzU_;8LOtxpmGAqAAmzXz"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/TextField.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/TextField.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">AB-Commerce : Text Field</span>				</span>
+<a name="0US1xpmGAqAAmzU_;KLOtxpmGAqAAmzX4"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InputGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InputGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Input Group : Input Group</span>				</span>
+<a name="0US1xpmGAqAAmzU_;2LOtxpmGAqAAmzYB"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="0US1xpmGAqAAmzU_;6LOtxpmGAqAAmzX8"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="0US1xpmGAqAAmzU_;BLOtxpmGAqAAmzYJ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Eliminar Factura : Label</span>				</span>
+<a name="0US1xpmGAqAAmzU_;1BxtxpmGAqAAmzYa"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Factura: idDeLaFactura : Label</span>				</span>
+<a name="0US1xpmGAqAAmzU_;oidtxpmGAqAAmzY6"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Panel.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Panel.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Panel : Panel</span>				</span>
+<a name="0US1xpmGAqAAmzU_;JzwdxpmGAqAAmzZc"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Detalles de la eliminación : Label</span>				</span>
+<a name="0US1xpmGAqAAmzU_;vrIdxpmGAqAAmzZl"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Motivo de la cancelación : Label</span>				</span>
+<a name="0US1xpmGAqAAmzU_;.9MdxpmGAqAAmzaN"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Error al crear : Check Box</span>				</span>
+<a name="0US1xpmGAqAAmzU_;5kSdxpmGAqAAmzaf"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Duplicación : Check Box</span>				</span>
+<a name="0US1xpmGAqAAmzU_;FXKdxpmGAqAAmzar"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cliente cancela factura : Check Box</span>				</span>
+<a name="0US1xpmGAqAAmzU_;v4qdxpmGAqAAmza2"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Productos descontinuados : Check Box</span>				</span>
+<a name="0US1xpmGAqAAmzU_;EjqdxpmGAqAAmzbH"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Otro : Check Box</span>				</span>
+<a name="0US1xpmGAqAAmzU_;JftdxpmGAqAAmzbq"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Eliminar : Button</span>				</span>
+<a name="0US1xpmGAqAAmzU_;xkvdxpmGAqAAmzcU"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cancelar : Button</span>				</span>
+<a name="0US1xpmGAqAAmzU_;pmA9xpmGAqAAmzcj"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0" style="display: none;" id="elements6ns9xpmGAqAAmzeI">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Display Text</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Browser.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Browser.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Web Browser : Browser</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;6US1xpmGAqAAmzVA"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra : Label</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;_u7NxpmGAqAAmzVi"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ButtonGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ButtonGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Button Group : Button Group</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;ULOtxpmGAqAAmzXp"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Dropdown.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Dropdown.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Dropdown : Dropdown</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;8LOtxpmGAqAAmzXz"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/TextField.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/TextField.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">AB-Commerce : Text Field</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;KLOtxpmGAqAAmzX4"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InputGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InputGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Input Group : Input Group</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;2LOtxpmGAqAAmzYB"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;6LOtxpmGAqAAmzX8"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;BLOtxpmGAqAAmzYJ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Eliminar Factura : Label</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;1BxtxpmGAqAAmzYa"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Factura: idDeLaFactura : Label</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;oidtxpmGAqAAmzY6"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Panel.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Panel.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Panel : Panel</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;JzwdxpmGAqAAmzZc"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Detalles de la eliminación : Label</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;vrIdxpmGAqAAmzZl"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;8089xpmGAqAAmzhf"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Motivo de la cancelación : Label</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;.9MdxpmGAqAAmzaN"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Error al crear : Check Box</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;5kSdxpmGAqAAmzaf"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Duplicación : Check Box</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;FXKdxpmGAqAAmzar"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cliente cancela factura : Check Box</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;v4qdxpmGAqAAmza2"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Productos descontinuados : Check Box</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;EjqdxpmGAqAAmzbH"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Otro : Check Box</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;JftdxpmGAqAAmzbq"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Eliminar : Button</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;xkvdxpmGAqAAmzcU"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cancelar : Button</span>				</span>
+<a name="6ns9xpmGAqAAmzeI;pmA9xpmGAqAAmzcj"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0" style="display: none;" id="elementsALG9xpmGAqAAmziA">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Display Text</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Browser.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Browser.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Web Browser : Browser</span>				</span>
+<a name="ALG9xpmGAqAAmziA;6US1xpmGAqAAmzVA"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra : Label</span>				</span>
+<a name="ALG9xpmGAqAAmziA;_u7NxpmGAqAAmzVi"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ButtonGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ButtonGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Button Group : Button Group</span>				</span>
+<a name="ALG9xpmGAqAAmziA;ULOtxpmGAqAAmzXp"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Dropdown.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Dropdown.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Dropdown : Dropdown</span>				</span>
+<a name="ALG9xpmGAqAAmziA;8LOtxpmGAqAAmzXz"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/TextField.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/TextField.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">AB-Commerce : Text Field</span>				</span>
+<a name="ALG9xpmGAqAAmziA;KLOtxpmGAqAAmzX4"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InputGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InputGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Input Group : Input Group</span>				</span>
+<a name="ALG9xpmGAqAAmziA;2LOtxpmGAqAAmzYB"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="ALG9xpmGAqAAmziA;6LOtxpmGAqAAmzX8"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="ALG9xpmGAqAAmziA;BLOtxpmGAqAAmzYJ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Eliminar Factura : Label</span>				</span>
+<a name="ALG9xpmGAqAAmziA;1BxtxpmGAqAAmzYa"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Factura: idDeLaFactura : Label</span>				</span>
+<a name="ALG9xpmGAqAAmziA;oidtxpmGAqAAmzY6"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Panel.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Panel.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Panel : Panel</span>				</span>
+<a name="ALG9xpmGAqAAmziA;JzwdxpmGAqAAmzZc"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Detalles de la eliminación : Label</span>				</span>
+<a name="ALG9xpmGAqAAmziA;vrIdxpmGAqAAmzZl"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="ALG9xpmGAqAAmziA;8089xpmGAqAAmzhf"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Motivo de la cancelación : Label</span>				</span>
+<a name="ALG9xpmGAqAAmziA;.9MdxpmGAqAAmzaN"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Error al crear : Check Box</span>				</span>
+<a name="ALG9xpmGAqAAmziA;5kSdxpmGAqAAmzaf"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Duplicación : Check Box</span>				</span>
+<a name="ALG9xpmGAqAAmziA;FXKdxpmGAqAAmzar"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cliente cancela factura : Check Box</span>				</span>
+<a name="ALG9xpmGAqAAmziA;v4qdxpmGAqAAmza2"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Productos descontinuados : Check Box</span>				</span>
+<a name="ALG9xpmGAqAAmziA;EjqdxpmGAqAAmzbH"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Eliminar : Button</span>				</span>
+<a name="ALG9xpmGAqAAmziA;xkvdxpmGAqAAmzcU"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cancelar : Button</span>				</span>
+<a name="ALG9xpmGAqAAmziA;pmA9xpmGAqAAmzcj"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Panel.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Panel.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Panel : Panel</span>				</span>
+<a name="ALG9xpmGAqAAmziA;VV.9xpmGAqAAmzlO"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Aceptar : Button</span>				</span>
+<a name="ALG9xpmGAqAAmziA;qQx9xpmGAqAAmzlX"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cancelar : Button</span>				</span>
+<a name="ALG9xpmGAqAAmziA;50p9xpmGAqAAmzlg"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Seguro que desea eliminar esta factura? : Label</span>				</span>
+<a name="ALG9xpmGAqAAmziA;qpF9xpmGAqAAmzlx"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0" style="display: none;" id="elementspg79xpmGAqAAmzmp">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Display Text</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Browser.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Browser.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Web Browser : Browser</span>				</span>
+<a name="pg79xpmGAqAAmzmp;6US1xpmGAqAAmzVA"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra : Label</span>				</span>
+<a name="pg79xpmGAqAAmzmp;_u7NxpmGAqAAmzVi"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ButtonGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ButtonGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Button Group : Button Group</span>				</span>
+<a name="pg79xpmGAqAAmzmp;ULOtxpmGAqAAmzXp"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Dropdown.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Dropdown.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Dropdown : Dropdown</span>				</span>
+<a name="pg79xpmGAqAAmzmp;8LOtxpmGAqAAmzXz"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/TextField.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/TextField.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">AB-Commerce : Text Field</span>				</span>
+<a name="pg79xpmGAqAAmzmp;KLOtxpmGAqAAmzX4"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InputGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InputGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Input Group : Input Group</span>				</span>
+<a name="pg79xpmGAqAAmzmp;2LOtxpmGAqAAmzYB"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="pg79xpmGAqAAmzmp;6LOtxpmGAqAAmzX8"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="pg79xpmGAqAAmzmp;BLOtxpmGAqAAmzYJ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Eliminar Factura : Label</span>				</span>
+<a name="pg79xpmGAqAAmzmp;1BxtxpmGAqAAmzYa"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Factura: idDeLaFactura : Label</span>				</span>
+<a name="pg79xpmGAqAAmzmp;oidtxpmGAqAAmzY6"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Panel.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Panel.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Panel : Panel</span>				</span>
+<a name="pg79xpmGAqAAmzmp;JzwdxpmGAqAAmzZc"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Detalles de la eliminación : Label</span>				</span>
+<a name="pg79xpmGAqAAmzmp;vrIdxpmGAqAAmzZl"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="pg79xpmGAqAAmzmp;8089xpmGAqAAmzhf"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Motivo de la cancelación : Label</span>				</span>
+<a name="pg79xpmGAqAAmzmp;.9MdxpmGAqAAmzaN"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Error al crear : Check Box</span>				</span>
+<a name="pg79xpmGAqAAmzmp;5kSdxpmGAqAAmzaf"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Duplicación : Check Box</span>				</span>
+<a name="pg79xpmGAqAAmzmp;FXKdxpmGAqAAmzar"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cliente cancela factura : Check Box</span>				</span>
+<a name="pg79xpmGAqAAmzmp;v4qdxpmGAqAAmza2"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Productos descontinuados : Check Box</span>				</span>
+<a name="pg79xpmGAqAAmzmp;EjqdxpmGAqAAmzbH"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Eliminar : Button</span>				</span>
+<a name="pg79xpmGAqAAmzmp;xkvdxpmGAqAAmzcU"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cancelar : Button</span>				</span>
+<a name="pg79xpmGAqAAmzmp;pmA9xpmGAqAAmzcj"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Panel.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Panel.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Panel : Panel</span>				</span>
+<a name="pg79xpmGAqAAmzmp;VV.9xpmGAqAAmzlO"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Aceptar : Button</span>				</span>
+<a name="pg79xpmGAqAAmzmp;qQx9xpmGAqAAmzlX"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cancelar : Button</span>				</span>
+<a name="pg79xpmGAqAAmzmp;50p9xpmGAqAAmzlg"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Seguro que desea eliminar esta factura? : Label</span>				</span>
+<a name="pg79xpmGAqAAmzmp;qpF9xpmGAqAAmzlx"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0" style="display: none;" id="elementskC.DxpmGAqAAmz1n">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Display Text</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Browser.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Browser.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Web Browser : Browser</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;6US1xpmGAqAAmzVA"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Nota: tenga presente que las facturas no es recomendable eliminarlas una vez sea efectiva la compra : Label</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;_u7NxpmGAqAAmzVi"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ButtonGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ButtonGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Button Group : Button Group</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;ULOtxpmGAqAAmzXp"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Dropdown.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Dropdown.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Dropdown : Dropdown</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;8LOtxpmGAqAAmzXz"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/TextField.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/TextField.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">AB-Commerce : Text Field</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;KLOtxpmGAqAAmzX4"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InputGroup.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InputGroup.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Input Group : Input Group</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;2LOtxpmGAqAAmzYB"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;6LOtxpmGAqAAmzX8"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Image.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Image.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Image : Image</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;BLOtxpmGAqAAmzYJ"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Eliminar Factura : Label</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;1BxtxpmGAqAAmzYa"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Factura: idDeLaFactura : Label</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;oidtxpmGAqAAmzY6"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Panel.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Panel.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Panel : Panel</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;JzwdxpmGAqAAmzZc"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Detalles de la eliminación : Label</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;vrIdxpmGAqAAmzZl"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Label : Label</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;8089xpmGAqAAmzhf"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Motivo de la cancelación : Label</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;.9MdxpmGAqAAmzaN"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Error al crear : Check Box</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;5kSdxpmGAqAAmzaf"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Duplicación : Check Box</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;FXKdxpmGAqAAmzar"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cliente cancela factura : Check Box</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;v4qdxpmGAqAAmza2"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Productos descontinuados : Check Box</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;EjqdxpmGAqAAmzbH"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CheckBox.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CheckBox.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Otro : Check Box</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;JftdxpmGAqAAmzbq"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Eliminar : Button</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;xkvdxpmGAqAAmzcU"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cancelar : Button</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;pmA9xpmGAqAAmzcj"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Panel.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Panel.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Panel : Panel</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;_lxDxpmGAqAAmz6o"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Seguro que desea eliminar esta factura? : Label</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;nlxDxpmGAqAAmz6b"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Cancelar : Button</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;PlxDxpmGAqAAmz6g"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Aceptar : Button</span>				</span>
+<a name="kC.DxpmGAqAAmz1n;flxDxpmGAqAAmz6k"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="width:640px; height:680px; position: fixed; _position: absolute; overflow: scroll; background-color: #F0F0F0; top: 100px; left: 100px; padding: 10px; display: none;" id="wireframeStatesDialog">
+		<span data-value="Web Wireframe - Formulario de cancelaci&#xf3;n de facturas - Muestra un formulario del motivo de cancelaci&#xf3;n de la factura" style="display: none;" id="pageTitleText0US1xpmGAqAAmzU_">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style=" left: 225; top: 30; width: 340; height: 225; position: absolute; z-index: 10; background: white; border: black 3px solid; padding: 15px 20px 10px 20px; text-align: center;">
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShape0US1xpmGAqAAmzU_', 'diagram0US1xpmGAqAAmzU_', 'none', 'elements0US1xpmGAqAAmzU_', 'PageTitleText', 'pageTitleText0US1xpmGAqAAmzU_')"><img src="../images/Formulario_de_cancelacin_de_facturas_Muestra_un_formulario_del_motivo_de_cancelacin_de_la_factura_preview.png" class="Image" style=" width: 295; height: 200; border: none !important;"/>
+</a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShape0US1xpmGAqAAmzU_', 'diagram0US1xpmGAqAAmzU_', 'none', 'elements0US1xpmGAqAAmzU_', 'PageTitleText', 'pageTitleText0US1xpmGAqAAmzU_')"><span style="color: black !important" class="TableContent ItemLink">Muestra un formulario del motivo de cancelación de la factura</span></a>				</td>
+			</tr>
+		</table>
+		<div style="position:absolute; z-index:2; width: 3px; height: 40px; left: 395px; top: 245px; background: black; -webkit-transform: rotate(0deg); -moz-transform: rotate(0deg); -o-transform: rotate(0deg); -ms-transform: rotate(0deg); transform: rotate(0deg); -webkit-transform-origin: 0 0; -moz-transform-origin: 0 0; -o-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0;">
+		</div>
+		<div style="position:absolute; z-index:2; width: 3px; height: 70px; left: 395px; top: 285px; background: black; -webkit-transform: rotate(0deg); -moz-transform: rotate(0deg); -o-transform: rotate(0deg); -ms-transform: rotate(0deg); transform: rotate(0deg); -webkit-transform-origin: 0 0; -moz-transform-origin: 0 0; -o-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0;">
+		</div>
+		<span data-value="Web Wireframe - Formulario de cancelaci&#xf3;n de facturas - administrador Llena el formulario y da click en confirmar" style="display: none;" id="pageTitleText6ns9xpmGAqAAmzeI">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style=" left: 225; top: 355; width: 340; height: 225; position: absolute; z-index: 10; background: white; border: black 3px solid; padding: 15px 20px 10px 20px; text-align: center;">
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShape6ns9xpmGAqAAmzeI', 'diagram6ns9xpmGAqAAmzeI', 'none', 'elements6ns9xpmGAqAAmzeI', 'PageTitleText', 'pageTitleText6ns9xpmGAqAAmzeI')"><img src="../images/Formulario_de_cancelacin_de_facturas_administrador_Llena_el_formulario_y_da_click_en_confirmar_preview.png" class="Image" style=" width: 295; height: 200; border: none !important;"/>
+</a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShape6ns9xpmGAqAAmzeI', 'diagram6ns9xpmGAqAAmzeI', 'none', 'elements6ns9xpmGAqAAmzeI', 'PageTitleText', 'pageTitleText6ns9xpmGAqAAmzeI')"><span style="color: black !important" class="TableContent ItemLink">administrador Llena el formulario y da click en confirmar</span></a>				</td>
+			</tr>
+		</table>
+		<div style="position:absolute; z-index:2; width: 3px; height: 40px; left: 395px; top: 570px; background: black; -webkit-transform: rotate(0deg); -moz-transform: rotate(0deg); -o-transform: rotate(0deg); -ms-transform: rotate(0deg); transform: rotate(0deg); -webkit-transform-origin: 0 0; -moz-transform-origin: 0 0; -o-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0;">
+		</div>
+		<div style="position:absolute; z-index:2; width: 3px; height: 207px; left: 395px; top: 610px; background: black; -webkit-transform: rotate(70deg); -moz-transform: rotate(70deg); -o-transform: rotate(70deg); -ms-transform: rotate(70deg); transform: rotate(70deg); -webkit-transform-origin: 2px -1px; -moz-transform-origin: 2px -1px; -o-transform-origin: 2px -1px; -ms-transform-origin: 2px -1px; transform-origin: 2px -1px;">
+		</div>
+		<span data-value="Web Wireframe - Formulario de cancelaci&#xf3;n de facturas - Muestra un mensaje de advertencia" style="display: none;" id="pageTitleTextALG9xpmGAqAAmziA">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style=" left: 30; top: 680; width: 340; height: 225; position: absolute; z-index: 10; background: white; border: black 3px solid; padding: 15px 20px 10px 20px; text-align: center;">
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShapeALG9xpmGAqAAmziA', 'diagramALG9xpmGAqAAmziA', 'none', 'elementsALG9xpmGAqAAmziA', 'PageTitleText', 'pageTitleTextALG9xpmGAqAAmziA')"><img src="../images/Formulario_de_cancelacin_de_facturas_Muestra_un_mensaje_de_advertencia_preview.png" class="Image" style=" width: 295; height: 200; border: none !important;"/>
+</a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShapeALG9xpmGAqAAmziA', 'diagramALG9xpmGAqAAmziA', 'none', 'elementsALG9xpmGAqAAmziA', 'PageTitleText', 'pageTitleTextALG9xpmGAqAAmziA')"><span style="color: black !important" class="TableContent ItemLink">Muestra un mensaje de advertencia</span></a>				</td>
+			</tr>
+		</table>
+		<div style="position:absolute; z-index:2; width: 3px; height: 40px; left: 200px; top: 895px; background: black; -webkit-transform: rotate(0deg); -moz-transform: rotate(0deg); -o-transform: rotate(0deg); -ms-transform: rotate(0deg); transform: rotate(0deg); -webkit-transform-origin: 0 0; -moz-transform-origin: 0 0; -o-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0;">
+		</div>
+		<div style="position:absolute; z-index:2; width: 3px; height: 70px; left: 200px; top: 935px; background: black; -webkit-transform: rotate(0deg); -moz-transform: rotate(0deg); -o-transform: rotate(0deg); -ms-transform: rotate(0deg); transform: rotate(0deg); -webkit-transform-origin: 0 0; -moz-transform-origin: 0 0; -o-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0;">
+		</div>
+		<span data-value="Web Wireframe - Formulario de cancelaci&#xf3;n de facturas - administrador Da click en aceptar" style="display: none;" id="pageTitleTextpg79xpmGAqAAmzmp">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style=" left: 30; top: 1005; width: 340; height: 225; position: absolute; z-index: 10; background: white; border: black 3px solid; padding: 15px 20px 10px 20px; text-align: center;">
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShapepg79xpmGAqAAmzmp', 'diagrampg79xpmGAqAAmzmp', 'none', 'elementspg79xpmGAqAAmzmp', 'PageTitleText', 'pageTitleTextpg79xpmGAqAAmzmp')"><img src="../images/Formulario_de_cancelacin_de_facturas_administrador_Da_click_en_aceptar_preview.png" class="Image" style=" width: 295; height: 200; border: none !important;"/>
+</a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShapepg79xpmGAqAAmzmp', 'diagrampg79xpmGAqAAmzmp', 'none', 'elementspg79xpmGAqAAmzmp', 'PageTitleText', 'pageTitleTextpg79xpmGAqAAmzmp')"><span style="color: black !important" class="TableContent ItemLink">administrador Da click en aceptar</span></a>				</td>
+			</tr>
+		</table>
+		<div style="position:absolute; z-index:2; width: 3px; height: 207px; left: 395px; top: 610px; background: black; -webkit-transform: rotate(-70deg); -moz-transform: rotate(-70deg); -o-transform: rotate(-70deg); -ms-transform: rotate(-70deg); transform: rotate(-70deg); -webkit-transform-origin: 0 0; -moz-transform-origin: 0 0; -o-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0;">
+		</div>
+		<span data-value="Web Wireframe - Formulario de cancelaci&#xf3;n de facturas - administrador Da click en cancelar" style="display: none;" id="pageTitleTextkC.DxpmGAqAAmz1n">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style=" left: 420; top: 680; width: 340; height: 225; position: absolute; z-index: 10; background: white; border: black 3px solid; padding: 15px 20px 10px 20px; text-align: center;">
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShapekC.DxpmGAqAAmz1n', 'diagramkC.DxpmGAqAAmz1n', 'none', 'elementskC.DxpmGAqAAmz1n', 'PageTitleText', 'pageTitleTextkC.DxpmGAqAAmz1n')"><img src="../images/Formulario_de_cancelacin_de_facturas_administrador_Da_click_en_cancelar_preview.png" class="Image" style=" width: 295; height: 200; border: none !important;"/>
+</a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShapekC.DxpmGAqAAmz1n', 'diagramkC.DxpmGAqAAmz1n', 'none', 'elementskC.DxpmGAqAAmz1n', 'PageTitleText', 'pageTitleTextkC.DxpmGAqAAmz1n')"><span style="color: black !important" class="TableContent ItemLink">administrador Da click en cancelar</span></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		ecommerce	</div>
+</body>
+</html>

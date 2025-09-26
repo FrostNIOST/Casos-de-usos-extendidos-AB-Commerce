@@ -1,0 +1,377 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Web Wireframe - Web Wireframe4</title>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initWireframeDiagram();">
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		ecommerce	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Web Wireframe - Web Wireframe4		</span>
+<a onclick="javascript: showVpLink('ecommerce.vpp://diagram/m.YpApmGAqBwATN.', 'Web Wireframe4\necommerce.vpp://diagram/m.YpApmGAqBwATN.', 'Web Wireframe4', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="auto" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;">
+			<tr>
+				<td>
+<a href="javascript:showWireframeStatesDialog()"><span class="TableContent ItemLink">Show State Overview</span></a>				</td>
+				<td width="10px">
+				</td>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0" id="selectShape2.YpApmGAqBwATOA">
+						<tr>
+							<td>
+<span class="TableContent">Jump to:</span>								<select class="TableContent" onChange="scrollWin('diagram2.YpApmGAqBwATOA', this.value);hideLinkPopup();showSpotLight('diagram2.YpApmGAqBwATOA', this.value)">
+<option value="">Please select an element</option>
+<option value="shape|2.0|2.0|1024.0|768.0|#2.YpApmGAqBwATOA;D.YpApmGAqBwATOB|#2.YpApmGAqBwATOA;D.YpApmGAqBwATOB|D.YpApmGAqBwATOB" id="optionD.YpApmGAqBwATOB">Web Browser : Browser</option>
+<option value="shape|460.0|88.0|108.0|30.0|#2.YpApmGAqBwATOA;TvTNApmGAqBwATOk|#2.YpApmGAqBwATOA;TvTNApmGAqBwATOk|TvTNApmGAqBwATOk" id="optionTvTNApmGAqBwATOk">datos de usuario : Label</option>
+<option value="shape|57.0|149.0|100.0|30.0|#2.YpApmGAqBwATOA;r5otApmGAqBwATRz|#2.YpApmGAqBwATOA;r5otApmGAqBwATRz|r5otApmGAqBwATRz" id="optionr5otApmGAqBwATRz">Nombre : Label</option>
+<option value="shape|149.0|149.0|270.0|30.0|#2.YpApmGAqBwATOA;zSktApmGAqBwATSA|#2.YpApmGAqBwATOA;zSktApmGAqBwATSA|zSktApmGAqBwATSA" id="optionzSktApmGAqBwATSA">Text Field : Text Field</option>
+<option value="shape|57.0|210.0|100.0|30.0|#2.YpApmGAqBwATOA;VdMtApmGAqBwATSN|#2.YpApmGAqBwATOA;VdMtApmGAqBwATSN|VdMtApmGAqBwATSN" id="optionVdMtApmGAqBwATSN">Dato 1 : Label</option>
+<option value="shape|143.0|210.0|270.0|30.0|#2.YpApmGAqBwATOA;2NctApmGAqBwATSe|#2.YpApmGAqBwATOA;2NctApmGAqBwATSe|2NctApmGAqBwATSe" id="option2NctApmGAqBwATSe">Text Field : Text Field</option>
+<option value="shape|57.0|271.0|100.0|30.0|#2.YpApmGAqBwATOA;ONCtApmGAqBwATS0|#2.YpApmGAqBwATOA;ONCtApmGAqBwATS0|ONCtApmGAqBwATS0" id="optionONCtApmGAqBwATS0">Dato 2 : Label</option>
+<option value="shape|143.0|271.0|270.0|30.0|#2.YpApmGAqBwATOA;ZNCtApmGAqBwATS5|#2.YpApmGAqBwATOA;ZNCtApmGAqBwATS5|ZNCtApmGAqBwATS5" id="optionZNCtApmGAqBwATS5">Text Field : Text Field</option>
+<option value="shape|413.0|371.0|108.0|30.0|#2.YpApmGAqBwATOA;VRytApmGAqBwATTG|#2.YpApmGAqBwATOA;VRytApmGAqBwATTG|VRytApmGAqBwATTG" id="optionVRytApmGAqBwATTG">Actualizar datos : Button</option>
+</select>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		<span data-value="2.YpApmGAqBwATOA" style="display: none;" id="defaultState">
+		</span>
+		<span data-value="Web Wireframe - Web Wireframe4 - Usuario Llena el formulario y le da guardar" style="display: none;" id="defaultPageTitleText">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram2.YpApmGAqBwATOA" src="../images/Web_Wireframe4_Usuario_Llena_el_formulario_y_le_da_guardar.png" usemap="#diagram2.YpApmGAqBwATOA_map" class="Image" width="1030" height="774"/>
+					<map name="diagram2.YpApmGAqBwATOA_map">
+<area imageId="diagram2.YpApmGAqBwATOA" coords="413, 371, 521, 401" coords2="413, 371, 521, 401" shape="rect" alt="Actualizar datos:Button" id="areadiagram2.YpApmGAqBwATOA_map_VRytApmGAqBwATTG" href="#2.YpApmGAqBwATOA;VRytApmGAqBwATTG" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram2.YpApmGAqBwATOA" coords="143, 271, 413, 301" coords2="143, 271, 413, 301" shape="rect" alt="Text Field:Text Field" id="areadiagram2.YpApmGAqBwATOA_map_ZNCtApmGAqBwATS5" href="#2.YpApmGAqBwATOA;ZNCtApmGAqBwATS5" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram2.YpApmGAqBwATOA" coords="57, 271, 157, 301" coords2="57, 271, 157, 301" shape="rect" alt="Dato 2:Label" id="areadiagram2.YpApmGAqBwATOA_map_ONCtApmGAqBwATS0" href="#2.YpApmGAqBwATOA;ONCtApmGAqBwATS0" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram2.YpApmGAqBwATOA" coords="143, 210, 413, 240" coords2="143, 210, 413, 240" shape="rect" alt="Text Field:Text Field" id="areadiagram2.YpApmGAqBwATOA_map_2NctApmGAqBwATSe" href="#2.YpApmGAqBwATOA;2NctApmGAqBwATSe" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram2.YpApmGAqBwATOA" coords="57, 210, 157, 240" coords2="57, 210, 157, 240" shape="rect" alt="Dato 1:Label" id="areadiagram2.YpApmGAqBwATOA_map_VdMtApmGAqBwATSN" href="#2.YpApmGAqBwATOA;VdMtApmGAqBwATSN" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram2.YpApmGAqBwATOA" coords="149, 149, 419, 179" coords2="149, 149, 419, 179" shape="rect" alt="Text Field:Text Field" id="areadiagram2.YpApmGAqBwATOA_map_zSktApmGAqBwATSA" href="#2.YpApmGAqBwATOA;zSktApmGAqBwATSA" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram2.YpApmGAqBwATOA" coords="57, 149, 157, 179" coords2="57, 149, 157, 179" shape="rect" alt="Nombre:Label" id="areadiagram2.YpApmGAqBwATOA_map_r5otApmGAqBwATRz" href="#2.YpApmGAqBwATOA;r5otApmGAqBwATRz" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram2.YpApmGAqBwATOA" coords="460, 88, 568, 118" coords2="460, 88, 568, 118" shape="rect" alt="datos de usuario:Label" id="areadiagram2.YpApmGAqBwATOA_map_TvTNApmGAqBwATOk" href="#2.YpApmGAqBwATOA;TvTNApmGAqBwATOk" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram2.YpApmGAqBwATOA" coords="2, 2, 1026, 770" coords2="2, 2, 1026, 770" shape="rect" alt="Web Browser:Browser" id="areadiagram2.YpApmGAqBwATOA_map_D.YpApmGAqBwATOB" href="#2.YpApmGAqBwATOA;D.YpApmGAqBwATOB" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0" id="elements2.YpApmGAqBwATOA">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Display Text</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Browser.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Browser.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Web Browser : Browser</span>				</span>
+<a name="2.YpApmGAqBwATOA;D.YpApmGAqBwATOB"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">datos de usuario : Label</span>				</span>
+<a name="2.YpApmGAqBwATOA;TvTNApmGAqBwATOk"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Nombre : Label</span>				</span>
+<a name="2.YpApmGAqBwATOA;r5otApmGAqBwATRz"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/TextField.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/TextField.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Text Field : Text Field</span>				</span>
+<a name="2.YpApmGAqBwATOA;zSktApmGAqBwATSA"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Dato 1 : Label</span>				</span>
+<a name="2.YpApmGAqBwATOA;VdMtApmGAqBwATSN"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/TextField.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/TextField.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Text Field : Text Field</span>				</span>
+<a name="2.YpApmGAqBwATOA;2NctApmGAqBwATSe"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Label.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Label.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Dato 2 : Label</span>				</span>
+<a name="2.YpApmGAqBwATOA;ONCtApmGAqBwATS0"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/TextField.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/TextField.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Text Field : Text Field</span>				</span>
+<a name="2.YpApmGAqBwATOA;ZNCtApmGAqBwATS5"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Button.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Button.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <span class="TableContent">Actualizar datos : Button</span>				</span>
+<a name="2.YpApmGAqBwATOA;VRytApmGAqBwATTG"></a>			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="width:370px; height:255px; position: fixed; _position: absolute; overflow: scroll; background-color: #F0F0F0; top: 100px; left: 100px; padding: 10px; display: none;" id="wireframeStatesDialog">
+		<span data-value="Web Wireframe - Web Wireframe4 - Usuario Llena el formulario y le da guardar" style="display: none;" id="pageTitleText2.YpApmGAqBwATOA">
+		</span>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style=" left: 30; top: 30; width: 340; height: 225; position: absolute; z-index: 10; background: white; border: black 3px solid; padding: 15px 20px 10px 20px; text-align: center;">
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShape2.YpApmGAqBwATOA', 'diagram2.YpApmGAqBwATOA', 'none', 'elements2.YpApmGAqBwATOA', 'PageTitleText', 'pageTitleText2.YpApmGAqBwATOA')"><img src="../images/Web_Wireframe4_Usuario_Llena_el_formulario_y_le_da_guardar_preview.png" class="Image" style=" width: 266; height: 200; border: none !important;"/>
+</a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:okWireframeStatesDialog('selectShape2.YpApmGAqBwATOA', 'diagram2.YpApmGAqBwATOA', 'none', 'elements2.YpApmGAqBwATOA', 'PageTitleText', 'pageTitleText2.YpApmGAqBwATOA')"><span style="color: black !important" class="TableContent ItemLink">Usuario Llena el formulario y le da guardar</span></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		ecommerce	</div>
+</body>
+</html>
